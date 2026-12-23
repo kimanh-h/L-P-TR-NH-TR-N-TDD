@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#FFFAF6" android:fitsSystemWindows="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="18dp" android:background="#FFFFFF" android:elevation="2dp">
+        <ImageView android:id="@+id/btnBackV2" android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/ic_admin_v3_back" android:padding="12dp" android:background="@drawable/bg_admin_v3_circle" android:contentDescription="Quay lại"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="10dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tài khoản quản trị" android:textSize="18sp" android:textColor="#3F2821" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bảo mật tài khoản" android:textSize="11sp" android:textColor="#9A796A" android:textStyle="normal"/>
+        </LinearLayout>
+        <Space android:layout_width="42dp" android:layout_height="1dp"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:paddingBottom="28dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="19dp" android:background="@drawable/bg_admin_v3_hero" android:gravity="center_horizontal" android:elevation="3dp">
+                <TextView android:layout_width="78dp" android:layout_height="78dp" android:text="♨" android:textSize="34sp" android:textColor="#B3442B" android:textStyle="bold" android:gravity="center" android:background="@drawable/bg_admin_v3_avatar"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quản trị viên CookBook AI" android:textSize="19sp" android:textColor="#FFFFFF" android:textStyle="bold" android:layout_marginTop="12dp" android:gravity="center"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txtAdminEmailProfile" android:text="..." android:textSize="12sp" android:textColor="#FFF2E8" android:textStyle="normal" android:layout_marginTop="5dp" android:gravity="center"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thông tin &amp; bảo mật" android:textSize="17sp" android:textColor="#422A24" android:textStyle="bold" android:layout_marginTop="20dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_admin_v3_card" android:layout_marginTop="9dp" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="27dp" android:id="@+id/btnAdminXemHoSo" android:text="♙  Thông tin tài khoản" android:textSize="14sp" android:textColor="#3E2923" android:textStyle="bold" android:gravity="center_vertical"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Email và UID đăng nhập" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="normal"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_admin_v3_card" android:layout_marginTop="9dp" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="27dp" android:id="@+id/btnAdminDoiMatKhau" android:text="♧  Đổi mật khẩu" android:textSize="14sp" android:textColor="#3E2923" android:textStyle="bold" android:gravity="center_vertical"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bảo vệ tài khoản" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="normal"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_admin_v3_card" android:layout_marginTop="9dp" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="27dp" android:id="@+id/btnAdminQuyen" android:text="◈  Quyền quản trị" android:textSize="14sp" android:textColor="#3E2923" android:textStyle="bold" android:gravity="center_vertical"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quản lý bởi Firebase Console" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="normal"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_admin_v3_card" android:layout_marginTop="9dp" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="27dp" android:id="@+id/btnAdminCaiDat" android:text="◎  Giới thiệu ứng dụng" android:textSize="14sp" android:textColor="#3E2923" android:textStyle="bold" android:gravity="center_vertical"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thông tin CookBook AI" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="normal"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_admin_v3_card" android:layout_marginTop="9dp" android:elevation="2dp">
+                <TextView android:layout_width="match_parent" android:layout_height="27dp" android:id="@+id/btnAdminDangXuat" android:text="↪  Đăng xuất" android:textSize="14sp" android:textColor="#C95233" android:textStyle="bold" android:gravity="center_vertical"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Quay lại màn hình chọn vai trò" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="normal"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/adminBottomNavigation" android:layout_width="match_parent" android:layout_height="70dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:background="@drawable/bg_admin_v3_bottom" android:elevation="8dp">
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminTongQuan" android:text="⌂&#10;Tổng quan" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminMon" android:text="♨&#10;Món ăn" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminLoai" android:text="▦&#10;Thể loại" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminYeuCau" android:text="☑&#10;Yêu cầu" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminKhac" android:text="☷&#10;Khác" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+</LinearLayout>
+</LinearLayout>

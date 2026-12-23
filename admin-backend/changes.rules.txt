@@ -1,0 +1,2 @@
+Bộ quy tắc hoàn chỉnh nằm ở ../firestore.rules.
+Không dán tệp này vào Firebase Console. Đọc ../HUONG_DAN_XOA.md trước khi triển khai.

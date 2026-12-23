@@ -1,0 +1,30 @@
+package com.example.cookbookai
+
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.util.Log
+import com.google.firebase.FirebaseApp
+import com.google.firebase.appcheck.FirebaseAppCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
+
+/** Cài một lần trong Application.onCreate(), trước khi AI Logic gọi Firebase. */
+object AppCheckCauHinh {
+    @Volatile private var daCai = false
+
+    @Synchronized fun caiDat(context: Context) {
+        if (daCai) return
+        FirebaseApp.initializeApp(context.applicationContext)
+        val debug = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+            if (debug) DebugAppCheckProviderFactory.getInstance()
+            else PlayIntegrityAppCheckProviderFactory.getInstance()
+        )
+        daCai = true
+        Log.i("CookBookAppCheck", if (debug)
+            "DEBUG App Check: kiểm tra Logcat / DebugAppCheckProvider và đăng ký token trong Firebase Console."
+            else "RELEASE App Check: cần cấu hình Play Integrity trong Firebase Console.")
+        if (debug) FirebaseAppCheck.getInstance().getAppCheckToken(false)
+            .addOnFailureListener { Log.w("CookBookAppCheck", "Chưa lấy được token App Check: ${it.localizedMessage}") }
+    }
+}

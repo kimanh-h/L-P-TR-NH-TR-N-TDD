@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "497506865441",
+    "project_id": "cookbookai-1cf04",
+    "storage_bucket": "cookbookai-1cf04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:497506865441:android:ea2e66f7fa9a847c5c6e60",
+        "android_client_info": {
+          "package_name": "com.example.cookbookai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBg7JuEJieTGit1PV4mGEo-eKSwxkoNngM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

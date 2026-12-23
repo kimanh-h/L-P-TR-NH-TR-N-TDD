@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:background="#FFF8F4">
+<LinearLayout android:layout_width="match_parent" android:layout_height="58dp"
+ android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp" android:background="#FFFDFB">
+    <ImageView android:id="@+id/btnQuayLaiBep"
+        android:layout_width="40dp" android:layout_height="40dp"
+        android:gravity="center" android:background="@drawable/bg_ct_circle"
+        android:src="@drawable/ic_bep_arrow_back" android:padding="10dp"
+        android:scaleType="fitCenter" android:contentDescription="Quay lại"
+        android:clickable="true" android:focusable="true" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:gravity="center" android:text="Đổi Mật Khẩu" android:textSize="19sp" android:textStyle="bold" android:textColor="#443023"/>
+    <View android:layout_width="40dp" android:layout_height="40dp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EFE4DC" />
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+ android:padding="16dp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+ android:text="Bảo mật tài khoản" android:textColor="#3D2A1F" android:textStyle="bold" android:textSize="21sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+ android:text="Để đổi mật khẩu Firebase, nhập mật khẩu hiện tại để xác thực lại." android:textColor="#8C796E" android:textSize="12sp" android:lineSpacingExtra="3dp" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="Mật khẩu hiện tại" android:textStyle="bold" android:textColor="#4A3528" android:textSize="14sp" /><EditText android:id="@+id/edtMatKhauCu" android:layout_width="match_parent" android:layout_height="52dp"
+ android:layout_marginTop="8dp" android:background="@drawable/bg_bep_input" android:padding="14dp" android:gravity="center_vertical"
+ android:hint="Nhập mật khẩu đang dùng" android:textColor="#36291F" android:textColorHint="#A59891" android:textSize="14sp"
+ android:inputType="textPassword" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="Mật khẩu mới" android:textStyle="bold" android:textColor="#4A3528" android:textSize="14sp" /><EditText android:id="@+id/edtMatKhauMoi" android:layout_width="match_parent" android:layout_height="52dp"
+ android:layout_marginTop="8dp" android:background="@drawable/bg_bep_input" android:padding="14dp" android:gravity="center_vertical"
+ android:hint="Ít nhất 8 ký tự" android:textColor="#36291F" android:textColorHint="#A59891" android:textSize="14sp"
+ android:inputType="textPassword" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="Nhập lại mật khẩu mới" android:textStyle="bold" android:textColor="#4A3528" android:textSize="14sp" /><EditText android:id="@+id/edtNhapLaiMatKhau" android:layout_width="match_parent" android:layout_height="52dp"
+ android:layout_marginTop="8dp" android:background="@drawable/bg_bep_input" android:padding="14dp" android:gravity="center_vertical"
+ android:hint="Nhập lại mật khẩu mới" android:textColor="#36291F" android:textColorHint="#A59891" android:textSize="14sp"
+ android:inputType="textPassword" /><Button android:id="@+id/btnXacNhanDoiMatKhau" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp"
+ android:text="Cập nhật mật khẩu" android:textAllCaps="false" android:textSize="14sp" android:textStyle="bold"
+ android:textColor="#FFFFFF" android:background="@drawable/bg_bep_primary" android:backgroundTint="@null" /><TextView android:id="@+id/txtHuongDanDangNhap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp"
+ android:text="Bạn cần đăng nhập bằng Email/Password trước khi đổi mật khẩu." android:textSize="12sp" android:textColor="#927568" /></LinearLayout></ScrollView></LinearLayout>

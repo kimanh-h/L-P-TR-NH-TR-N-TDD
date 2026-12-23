@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#FCF7F1" android:fillViewport="true"
+    android:clipToPadding="false" android:scrollbars="none">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="22dp" android:paddingEnd="22dp"
+        android:paddingTop="18dp" android:paddingBottom="24dp" android:focusableInTouchMode="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/btnQuayLaiDangNhap" android:layout_width="48dp" android:layout_height="48dp"
+                android:background="@drawable/cb_register_back" android:gravity="center" android:text="‹"
+                android:textSize="32sp" android:textColor="#B64D32" android:clickable="true" android:focusable="true"
+                android:contentDescription="Quay lại đăng nhập"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="✦  COOKBOOK AI" android:gravity="center" android:textSize="14sp"
+                android:letterSpacing="0.08" android:textStyle="bold" android:textColor="#B64D32"/>
+            <Space android:layout_width="48dp" android:layout_height="1dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:background="@drawable/cb_register_hero" android:padding="19dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CĂN BẾP CỦA BẠN"
+                android:letterSpacing="0.08" android:textColor="#FFE4D5" android:textSize="11sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+                android:text="Bắt đầu hành trình nấu ăn ngon!" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="23sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="Khám phá công thức và trò chuyện cùng đầu bếp AI." android:textColor="#FFF0E6" android:textSize="12sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:background="@drawable/cb_register_card" android:padding="18dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đăng ký người dùng"
+                android:textColor="#392820" android:textSize="21sp" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+                android:text="Tạo tài khoản để lưu món và đánh giá công thức." android:textColor="#897165" android:textSize="12sp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp"
+                android:labelFor="@id/edtDangKyHoTen" android:text="Họ và tên" android:textColor="#493329" android:textStyle="bold" android:textSize="13sp"/>
+            <EditText android:id="@+id/edtDangKyHoTen" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/cb_register_input" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:hint="Nhập họ và tên" android:inputType="textPersonName|textCapWords" android:singleLine="true" android:maxLength="50"
+                android:autofillHints="name" android:textSize="14sp" android:textColor="#392820" android:textColorHint="#A58E80"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp"
+                android:labelFor="@id/edtDangKyEmail" android:text="Email" android:textColor="#493329" android:textStyle="bold" android:textSize="13sp"/>
+            <EditText android:id="@+id/edtDangKyEmail" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/cb_register_input" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:hint="Nhập địa chỉ email" android:inputType="textEmailAddress" android:singleLine="true" android:maxLength="254"
+                android:autofillHints="emailAddress" android:textSize="14sp" android:textColor="#392820" android:textColorHint="#A58E80"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp"
+                android:labelFor="@id/edtDangKyMatKhau" android:text="Mật khẩu" android:textColor="#493329" android:textStyle="bold" android:textSize="13sp"/>
+            <EditText android:id="@+id/edtDangKyMatKhau" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/cb_register_input" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:hint="Tối thiểu 6 ký tự" android:inputType="textPassword" android:singleLine="true" android:maxLength="128"
+                android:autofillHints="newPassword" android:textSize="14sp" android:textColor="#392820" android:textColorHint="#A58E80" android:saveEnabled="false"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13dp"
+                android:labelFor="@id/edtDangKyXacNhanMatKhau" android:text="Xác nhận mật khẩu" android:textColor="#493329" android:textStyle="bold" android:textSize="13sp"/>
+            <EditText android:id="@+id/edtDangKyXacNhanMatKhau" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:background="@drawable/cb_register_input" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:hint="Nhập lại mật khẩu" android:inputType="textPassword" android:singleLine="true" android:maxLength="128"
+                android:autofillHints="newPassword" android:textSize="14sp" android:textColor="#392820" android:textColorHint="#A58E80" android:saveEnabled="false"/>
+            <CheckBox android:id="@+id/chkHienMatKhauDangKy" android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="Hiện mật khẩu" android:buttonTint="#C65335" android:textColor="#785E51" android:textSize="13sp"/>
+            <TextView android:id="@+id/txtTrangThaiDangKy" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite" android:text="Tài khoản mới chỉ có quyền Người dùng." android:textColor="#895E4B" android:textSize="12sp" android:gravity="center"/>
+            <Button android:id="@+id/btnTaoTaiKhoanNguoiDung" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="12dp" android:background="@drawable/cb_register_button" android:backgroundTint="@null"
+                android:text="Tạo tài khoản" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:textAllCaps="false"/>
+        </LinearLayout>
+        <TextView android:id="@+id/btnDaCoTaiKhoan" android:layout_width="match_parent" android:layout_height="52dp"
+            android:gravity="center" android:text="Đã có tài khoản?  Đăng nhập" android:textColor="#B64D32" android:textSize="13sp"
+            android:textStyle="bold" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</ScrollView>

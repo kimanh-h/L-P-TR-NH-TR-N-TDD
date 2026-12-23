@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF9F5">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#FFF9F5">
+
+        <ImageView
+            android:id="@+id/btnTroLaiDanhGia"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="18dp"
+            android:background="@drawable/bg_danhgia_back"
+            android:src="@drawable/ic_danhgia_arrow_back"
+            android:padding="11dp"
+            android:contentDescription="Quay lại"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="Xếp hạng &amp; Đánh giá"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#432F26" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F2E2D9" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🎉  HOÀN THÀNH MÓN ĂN"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:textColor="#CD5638" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Món ăn của bạn thế nào?"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:textColor="#38271F" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Hãy chia sẻ cảm nhận để lưu lại trải nghiệm nấu ăn của bạn."
+                android:textSize="13sp"
+                android:textColor="#846C60" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_danhgia_card"
+                android:padding="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgMonDanhGia"
+                    android:layout_width="104dp"
+                    android:layout_height="95dp"
+                    android:background="@drawable/bg_danhgia_image"
+                    android:scaleType="centerCrop"
+                    android:clipToOutline="true"
+                    android:contentDescription="Ảnh món ăn" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="13dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtLoaiMonDanhGia"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="#C95736"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtTenMonDanhGia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#3E3029"
+                        android:textStyle="bold"
+                        android:textSize="17sp"
+                        android:maxLines="3" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="✓  Bạn đã hoàn thành các bước nấu"
+                        android:textColor="#26836E"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_danhgia_card"
+                android:orientation="vertical"
+                android:padding="17dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Bạn chấm món này mấy sao?"
+                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    android:textColor="#38271F" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="9dp"
+                    android:gravity="center_vertical">
+                    <TextView android:id="@+id/saoDanhGia1"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="★"
+                        android:textColor="#D8D0CA"
+                        android:textSize="35sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                    <TextView android:id="@+id/saoDanhGia2"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="★"
+                        android:textColor="#D8D0CA"
+                        android:textSize="35sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                    <TextView android:id="@+id/saoDanhGia3"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="★"
+                        android:textColor="#D8D0CA"
+                        android:textSize="35sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                    <TextView android:id="@+id/saoDanhGia4"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="★"
+                        android:textColor="#D8D0CA"
+                        android:textSize="35sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                    <TextView android:id="@+id/saoDanhGia5"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="★"
+                        android:textColor="#D8D0CA"
+                        android:textSize="35sp"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtNhanSao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:text="Chạm vào các ngôi sao để đánh giá"
+                    android:textSize="12sp"
+                    android:textColor="#8A7368" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="Viết nhận xét của bạn"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#3C2B22" />
+
+            <EditText
+                android:id="@+id/edtNhanXetDanhGia"
+                android:layout_width="match_parent"
+                android:layout_height="118dp"
+                android:layout_marginTop="9dp"
+                android:background="@drawable/bg_danhgia_input"
+                android:padding="14dp"
+                android:gravity="top|start"
+                android:hint="Món có ngon không? Công thức có dễ làm không? Bạn muốn cải thiện điều gì..."
+                android:textColor="#3B2D25"
+                android:textColorHint="#A28B80"
+                android:textSize="13sp"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="400" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Nhận xét có thể để trống; chọn sao là bắt buộc."
+                android:textColor="#968176"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/cardDanhGiaDaLuu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_danhgia_card"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ĐÁNH GIÁ ĐÃ LƯU CỦA BẠN"
+                    android:textColor="#C65338"
+                    android:textStyle="bold"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtSaoDaLuu"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="23sp"
+                        android:textColor="#F0A523" />
+
+                    <TextView
+                        android:id="@+id/txtNgayDanhGia"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:textSize="11sp"
+                        android:textColor="#957E74" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtNoiDungDaLuu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:textColor="#493A32"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btnXoaDanhGia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:gravity="center_vertical"
+                    android:layout_gravity="end"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Xóa đánh giá"
+                    android:textColor="#B74734"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="12dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            android:id="@+id/btnGuiDanhGia"
+            android:layout_width="match_parent"
+            android:layout_height="51dp"
+            android:background="@drawable/bg_danhgia_button"
+            android:gravity="center"
+            android:text="Gửi đánh giá"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btnKhamPhaThemMon"
+            android:layout_width="match_parent"
+            android:layout_height="41dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Khám phá món khác  →"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:textColor="#C35135"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF8F4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:background="#FFFDFB">
+
+        <ImageView
+            android:id="@+id/btnQuayLaiBep"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:padding="12dp"
+            android:background="@drawable/bg_ct_circle"
+            android:src="@drawable/ic_profile_back"
+            android:contentDescription="Quay lại" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Tài khoản"
+            android:textColor="#3D2A1F"
+            android:textStyle="bold"
+            android:textSize="18sp" />
+
+        <View android:layout_width="42dp" android:layout_height="42dp" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F0E3DA" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp"
+                android:background="@drawable/bg_profile_hero">
+
+                <TextView
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_profile_avatar"
+                    android:text="PN"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="25sp" />
+
+                <TextView
+                    android:id="@+id/txtHoTenTaiKhoan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:text="Phạm Phương Nhi"
+                    android:textColor="#432B1E"
+                    android:textStyle="bold"
+                    android:textSize="23sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="13dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:background="@drawable/bg_profile_badge"
+                    android:text="✦  Thành viên CookBook AI"
+                    android:textColor="#9A452C"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="23dp"
+                android:layout_marginBottom="12dp"
+                android:text="THÔNG TIN CÁ NHÂN"
+                android:textStyle="bold"
+                android:textColor="#B54B2E"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp"
+                android:background="@drawable/bg_bep_card">
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Họ và tên" android:textSize="12sp" android:textColor="#9C8274" />
+                <TextView android:id="@+id/txtTenChiTietTaiKhoan"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:text="Phạm Phương Nhi"
+                    android:textStyle="bold" android:textSize="16sp" android:textColor="#3D2A1F" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginTop="15dp" android:layout_marginBottom="15dp"
+                    android:background="#F1E6E0" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Email liên kết" android:textSize="12sp" android:textColor="#9C8274" />
+                <TextView android:id="@+id/txtEmailHoSo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:text="Chưa liên kết email Firebase"
+                    android:textSize="15sp" android:textColor="#3D2A1F" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginTop="15dp" android:layout_marginBottom="15dp"
+                    android:background="#F1E6E0" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Trạng thái tài khoản" android:textSize="12sp" android:textColor="#9C8274" />
+                <TextView android:id="@+id/txtTrangThaiHoSo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:text="Chưa đăng nhập Firebase"
+                    android:textStyle="bold" android:textSize="15sp" android:textColor="#9B5138" />
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:layout_marginTop="15dp" android:layout_marginBottom="15dp"
+                    android:background="#F1E6E0" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Ngày tham gia" android:textSize="12sp" android:textColor="#9C8274" />
+                <TextView android:id="@+id/txtNgayTaoHoSo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp" android:text="Chưa có thông tin"
+                    android:textSize="15sp" android:textColor="#3D2A1F" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="21dp" android:text="BẢO MẬT TÀI KHOẢN"
+                android:textStyle="bold" android:textColor="#B54B2E" android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/txtGhiChuHoSo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:padding="15dp"
+                android:background="@drawable/bg_bep_card"
+                android:text="Tên hồ sơ được đặt theo mẫu."
+                android:textColor="#7B6559" android:textSize="13sp"
+                android:lineSpacingExtra="4dp" />
+
+            <Button
+                android:id="@+id/btnLienKetTaiKhoan"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="15dp"
+                android:text="Đăng nhập để liên kết Firebase"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_bep_primary"
+                android:backgroundTint="@null" />
+
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="19dp" android:gravity="center"
+                android:text="CookBook AI  •  Hồ sơ người dùng"
+                android:textColor="#B4A095" android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

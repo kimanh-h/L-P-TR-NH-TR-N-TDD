@@ -1,0 +1,189 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function textBetween(s, low, high) {
+      return s is string && s.size() >= low && s.size() <= high;
+    }
+
+    function ownsNewRecord(d) {
+      return signedIn() && d.uid == request.auth.uid
+        && d.email == request.auth.token.email
+        && d.createdAt == request.time && d.updatedAt == request.time;
+    }
+
+    function ownerOrAdmin() {
+      return signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    function removed(id) {
+      return exists(/databases/$(database)/documents/mon_da_xoa/$(id));
+    }
+    function coreNames() {
+      return ['Món Gỏi','Món Kho','Món Chiên','Món Nướng','Món Canh','Món Xào'];
+    }
+    function categoryMatches(d) {
+      return (d.loai in coreNames() && d.get('loaiId','') == '')
+        || (d.get('loaiId','').matches('^[a-zA-Z0-9]{20}$')
+          && getAfter(/databases/$(database)/documents/the_loai/$(d.loaiId)).data.ten == d.loai);
+    }
+
+    // The only recipes allowed without a document are bundled with the APK.
+    function sample(id) {
+      return id in ['goi_muc','ca_kho','tom_chien','pizza_chao','canh_chua','bo_xao',
+        'thit_kho_trung','ga_kho_gung','ca_bong_kho_tieu','ba_chi_kho_tieu','tom_kho_tau',
+        'goi_ngo_sen','goi_ga_xe','goi_xoai_ca_sac','goi_du_du','goi_bo_bop_thau',
+        'heo_nuong_satay','heo_nuong_thai','ga_nuong_mat_ong','suon_nuong_bbq','tom_nuong_muoi_ot',
+        'ga_chien_nuoc_mam','cha_gio_chien','ca_chien_gion','khoai_tay_chien','muc_chien_gion',
+        'canh_bi_do','canh_kho_qua','canh_rau_ngot','canh_nam_rau_cu','canh_cai_thit_bo',
+        'bo_xao_hanh_tay','rau_muong_xao_toi','muc_xao_sa_te','mi_xao_hai_san','nam_xao_thap_cam'];
+    }
+    function canRate(id) {
+      let dish = /databases/$(database)/documents/mon_an/$(id);
+      return !removed(id) && (
+        (sample(id) && !exists(dish) && !existsAfter(dish))
+        || (exists(dish) && getAfter(dish).data.daXoa == false)
+      );
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /de_xuat_mon_an/{id} {
+      function validProposal(d) {
+        return d.keys().hasOnly(['tenMon','theLoai','nguyenLieu','lyDo','uid',
+            'email','trangThai','createdAt','updatedAt'])
+          && ownsNewRecord(d)
+          && d.trangThai == 'Cho duyet'
+          && textBetween(d.tenMon, 3, 100)
+          && d.theLoai in ['Món Gỏi','Món Kho','Món Chiên','Món Nướng','Món Canh','Món Xào','Khác']
+          && textBetween(d.nguyenLieu, 0, 500)
+          && textBetween(d.lyDo, 10, 700);
+      }
+      allow create: if validProposal(request.resource.data);
+      allow get, list: if ownerOrAdmin();
+      allow update: if isAdmin() && resource.data.trangThai == 'Cho duyet'
+        && request.resource.data.trangThai in ['Da duyet','Tu choi']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trangThai','updatedAt'])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /danh_gia_cong_thuc/{maMon}/nguoi_dung/{uid} {
+      function validReview(d) {
+        return signedIn() && request.auth.uid == uid && d.uid == uid
+          && d.keys().hasOnly(['uid','tenHienThi','diem','nhanXet','updatedAt'])
+          && textBetween(d.tenHienThi, 1, 50)
+          && d.diem is int && d.diem >= 1 && d.diem <= 5
+          && textBetween(d.nhanXet, 0, 400)
+          && d.updatedAt == request.time && canRate(maMon);
+      }
+      allow read: if true;
+      allow create: if validReview(request.resource.data);
+      allow update: if validReview(request.resource.data) && resource.data.uid == uid;
+      allow delete: if signedIn() && request.auth.uid == uid && resource.data.uid == uid;
+    }
+
+    match /mon_an/{maMon} {
+      function validDish(d) {
+        return d.keys().hasOnly(['ten','loai','moTa','anhUrl','nguyenLieu','cacBuoc',
+            'daXoa','updatedBy','updatedAt','createdAt','thoiGian','doKho','khauPhan','noiBat','loaiId'])
+          && textBetween(d.ten, 3, 100) && textBetween(d.loai, 3, 60)
+          && textBetween(d.moTa, 0, 800) && textBetween(d.anhUrl, 0, 1500)
+          && d.nguyenLieu is list && d.nguyenLieu.size() >= 1 && d.nguyenLieu.size() <= 40
+          && d.cacBuoc is list && d.cacBuoc.size() >= 1 && d.cacBuoc.size() <= 30
+          && d.daXoa is bool && d.updatedBy == request.auth.uid && d.updatedAt == request.time
+          && (!('thoiGian' in d) || (d.thoiGian is int && d.thoiGian >= 1 && d.thoiGian <= 1440))
+          && (!('doKho' in d) || d.doKho in ['Dễ','Trung bình','Khó'])
+          && (!('khauPhan' in d) || (d.khauPhan is int && d.khauPhan >= 1 && d.khauPhan <= 100))
+          && (!('noiBat' in d) || d.noiBat is bool);
+      }
+      allow read: if true;
+      allow create: if isAdmin() && !removed(maMon) && validDish(request.resource.data)
+        && categoryMatches(request.resource.data)
+        && (!maMon.matches('^cloud_.*') || request.resource.data.createdAt == request.time);
+      allow update: if isAdmin() && !removed(maMon) && validDish(request.resource.data)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['loai','loaiId'])
+            || categoryMatches(request.resource.data))
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt']);
+      // Spark: only the separate IAM operator can finalize a checked request.
+      allow delete: if false;
+    }
+
+    match /the_loai/{id} {
+      function validCategory(d) {
+        return d.keys().hasOnly(['ten','moTa','updatedAt'])
+          && textBetween(d.ten, 3, 60) && textBetween(d.moTa, 0, 250)
+          && d.updatedAt == request.time;
+      }
+      allow read: if true;
+      allow create: if isAdmin() && validCategory(request.resource.data)
+        && ((id.matches('^[a-zA-Z0-9]{20}$') && !(request.resource.data.ten in coreNames()))
+          || (id.matches('^base_[0-5]$') && request.resource.data.ten == coreNames()[int(id[5])]));
+      allow update: if isAdmin() && validCategory(request.resource.data)
+        && request.resource.data.ten == resource.data.ten;
+      allow delete: if false;
+    }
+
+    match /phan_hoi/{id} {
+      function validFeedback(d) {
+        return d.keys().hasOnly(['uid','email','noiDung','sao','trangThai','createdAt','updatedAt'])
+          && ownsNewRecord(d) && d.trangThai == 'Moi'
+          && textBetween(d.noiDung, 10, 2000)
+          && d.sao is int && d.sao >= 1 && d.sao <= 5;
+      }
+      allow create: if validFeedback(request.resource.data);
+      allow get, list: if ownerOrAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trangThai','updatedAt'])
+        && request.resource.data.trangThai in ['Moi','Da xu ly','An']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /yeu_cau_spark/{id} {
+      function validDishRequest(d) {
+        let dish = /databases/$(database)/documents/mon_an/$(d.ma);
+        return d.action == 'deleteDish' && d.ma.matches('^cloud_[a-zA-Z0-9]{20}$')
+          && !removed(d.ma) && get(dish).data.daXoa == true
+          && getAfter(dish).data.daXoa == true
+          && getAfter(dish).data.updatedAt == d.version
+          && d.ten == get(dish).data.ten && d.version == get(dish).data.updatedAt;
+      }
+      function validGroupRequest(d) {
+        let group = /databases/$(database)/documents/the_loai/$(d.ma);
+        return d.ma.matches('^[a-zA-Z0-9]{20}$') && !(d.ten in coreNames())
+          && d.ten == get(group).data.ten && d.version == get(group).data.updatedAt
+          && getAfter(group).data.updatedAt == d.version
+          && (d.action == 'deleteCategory' ||
+            (d.action == 'renameCategory' && textBetween(d.newName,3,60)
+             && d.newName != d.ten && !(d.newName in coreNames()) && textBetween(d.moTa,0,250)));
+      }
+      function validRequest(d) {
+        return id.matches('^[a-zA-Z0-9]{20}$')
+          && d.keys().hasOnly(['uid','ma','ten','version','createdAt','action','newName','moTa'])
+          && (d.action == 'renameCategory' || !d.keys().hasAny(['newName','moTa']))
+          && d.uid == request.auth.uid && d.ma is string && textBetween(d.ten,3,100)
+          && d.version is timestamp && d.createdAt == request.time
+          && (validDishRequest(d) || validGroupRequest(d));
+      }
+      allow get: if isAdmin() && resource.data.uid == request.auth.uid;
+      allow create: if isAdmin() && validRequest(request.resource.data);
+      allow list, update, delete: if false;
+    }
+
+    match /mon_da_xoa/{id} {
+      allow read, write: if false;
+    }
+    // All other document paths are denied by default.
+  }
+}

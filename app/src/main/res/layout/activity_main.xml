@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8F4">
+
+    <!-- TRANG CHỦ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Thanh trên: menu - tên trang - tìm kiếm - tài khoản -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:id="@+id/btnMenu"
+                android:layout_width="42dp"
+                android:layout_height="match_parent"
+                android:contentDescription="Mở menu"
+                android:gravity="center"
+                android:text="☰"
+                android:textColor="#36281F"
+                android:textSize="23sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="Khám Phá"
+                android:textColor="#33251E"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/btnTimTop"
+                android:layout_width="42dp"
+                android:layout_height="match_parent"
+                android:contentDescription="Tìm kiếm món ăn"
+                android:padding="10dp"
+                android:src="@drawable/ic_home_search" />
+
+            <ImageView
+                android:id="@+id/btnTaiKhoan"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_home_avatar"
+                android:contentDescription="Mở menu tài khoản"
+                android:padding="5dp"
+                android:src="@drawable/ic_home_user" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#F1E7E1" />
+
+        <ScrollView
+            android:id="@+id/cuonTrangChu"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="24dp">
+
+                <!-- Ô tìm kiếm -->
+                <LinearLayout
+                    android:id="@+id/khungTimKiemTrangChu"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Mở màn hình tìm kiếm món ăn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_home_search"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="13dp"
+                    android:paddingEnd="10dp">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Tìm kiếm"
+                        android:padding="3dp"
+                        android:src="@drawable/ic_home_search" />
+
+                    <EditText
+                        android:id="@+id/oTimKiem"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:hint="Tìm kiếm món ăn, nguyên liệu..."
+                        android:inputType="text"
+                        android:paddingStart="7dp"
+                        android:singleLine="true"
+                        android:textColor="#36281F"
+                        android:textColorHint="#A2948E"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnLocNhanh"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Bộ lọc thể loại"
+                        android:gravity="center"
+                        android:text="☷"
+                        android:textColor="#8B7166"
+                        android:textSize="23sp" />
+                </LinearLayout>
+
+                <!-- Thẻ ảnh món nổi bật, giống bản thiết kế Figma -->
+                <LinearLayout
+                    android:id="@+id/khungNoiBat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:clipToOutline="true"
+                    android:elevation="2dp"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="194dp">
+
+                        <ImageView
+                            android:id="@+id/anhNoiBat"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Ảnh món ăn nổi bật"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/goi_muc" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_home_hero_overlay" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="top|start"
+                            android:layout_margin="12dp"
+                            android:background="@drawable/bg_home_chip"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:text="✿ MÓN NỔI BẬT"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <!-- Chạm mũi tên để chuyển món thủ công; vuốt ảnh cũng chuyển được -->
+                        <ImageButton
+                            android:id="@+id/btnNoiBatTruoc"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center_vertical|start"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_home_heart"
+                            android:contentDescription="Món nổi bật trước"
+                            android:elevation="2dp"
+                            android:padding="10dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_carousel_left" />
+
+                        <ImageButton
+                            android:id="@+id/btnNoiBatTiep"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_gravity="center_vertical|end"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_home_heart"
+                            android:contentDescription="Món nổi bật tiếp theo"
+                            android:elevation="2dp"
+                            android:padding="10dp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_carousel_right" />
+
+                        <TextView
+                            android:id="@+id/btnYeuThichNoiBat"
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:layout_gravity="top|end"
+                            android:layout_margin="10dp"
+                            android:background="@drawable/bg_home_heart"
+                            android:contentDescription="Yêu thích món ăn"
+                            android:gravity="center"
+                            android:text="♡"
+                            android:textColor="#BD4027"
+                            android:textSize="24sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="12dp">
+
+                            <TextView
+                                android:id="@+id/thongTinNoiBat"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="★ —  ·  Món Gỏi"
+                                android:textColor="#FFE4B0"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/tenNoiBat"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:maxLines="2"
+                                android:text="Gỏi Mực Chua Cay Giòn Ngọt"
+                                android:textColor="#FFFFFF"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp">
+
+                        <TextView
+                            android:id="@+id/thoiGianNoiBat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="◷ 12 phút"
+                            android:textColor="#6B574C"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="11dp"
+                            android:text="♨ Dễ làm"
+                            android:textColor="#6B574C"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/btnXemNoiBat"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end"
+                            android:text="Xem công thức →"
+                            android:textColor="#C44229"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Chấm chuyển món nổi bật -->
+                <LinearLayout
+                    android:id="@+id/nhomCham"
+                    android:layout_width="match_parent"
+                    android:layout_height="18dp"
+                    android:layout_marginTop="1dp"
+                    android:gravity="center"
+                    android:orientation="horizontal" />
+
+                <!-- Thể loại -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/bg_home_bar" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Thể loại"
+                        android:textColor="#34271F"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnTatCaLoai"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:text="Xem tất cả ›"
+                        android:textColor="#C14228"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/nhomTheLoai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="vertical" />
+
+                <!-- Món ăn phổ biến -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:layout_width="5dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/bg_home_bar" />
+
+                    <TextView
+                        android:id="@+id/tieuDeDanhSach"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:text="Món ăn phổ biến"
+                        android:textColor="#34271F"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnTatCaMon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:text="Xem tất cả ›"
+                        android:textColor="#C14228"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/thongBao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="#9D8F86"
+                    android:textSize="11sp" />
+
+                <LinearLayout
+                    android:id="@+id/danhSachMon"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Nền tối phía sau menu -->
+    <View
+        android:id="@+id/nenCheMenu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:visibility="gone" />
+
+    <!-- MENU bên trái -->
+    <LinearLayout
+        android:id="@+id/menuBen"
+        android:layout_width="286dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#FFF9F6"
+        android:elevation="16dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="12dp">
+
+            <TextView
+                android:layout_width="43dp"
+                android:layout_height="43dp"
+                android:background="@drawable/bg_home_search"
+                android:gravity="center"
+                android:text="♨"
+                android:textColor="#D85B3E"
+                android:textSize="25sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Bếp Nhà Mình"
+                    android:textColor="#34251E"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtEmailMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="Chế độ khách"
+                    android:textColor="#A19288"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnDongMenu"
+                android:layout_width="38dp"
+                android:layout_height="42dp"
+                android:contentDescription="Đóng menu"
+                android:gravity="center"
+                android:text="×"
+                android:textColor="#92837B"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/menuNoiDung"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="17dp"
+                android:paddingEnd="17dp"
+                android:paddingBottom="24dp" />
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>

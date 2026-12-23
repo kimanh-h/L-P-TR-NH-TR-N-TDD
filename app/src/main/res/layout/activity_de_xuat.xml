@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:orientation="vertical" android:background="#FFF8F4">
+<LinearLayout android:layout_width="match_parent" android:layout_height="58dp"
+ android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp" android:background="#FFFDFB">
+    <ImageView android:id="@+id/btnQuayLaiBep"
+        android:layout_width="40dp" android:layout_height="40dp"
+        android:gravity="center" android:background="@drawable/bg_ct_circle"
+        android:src="@drawable/ic_bep_arrow_back" android:padding="10dp"
+        android:scaleType="fitCenter" android:contentDescription="Quay lại"
+        android:clickable="true" android:focusable="true" />
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:gravity="center" android:text="Gợi Ý Món Ăn" android:textSize="19sp" android:textStyle="bold" android:textColor="#443023"/>
+    <View android:layout_width="40dp" android:layout_height="40dp" />
+</LinearLayout>
+<View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EFE4DC" />
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:scrollbars="none">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+ android:padding="16dp"><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
+ android:text="Hôm nay nấu món gì?" android:textColor="#3D2A1F" android:textStyle="bold" android:textSize="21sp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+ android:text="Nhập nguyên liệu chính trước, rồi thêm rau củ và gia vị. App sẽ ưu tiên món đúng nguyên liệu chính trong 36 công thức." android:textColor="#8C796E" android:textSize="12sp" android:lineSpacingExtra="3dp" /><TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp" android:text="Nguyên liệu đang có" android:textStyle="bold" android:textColor="#4A3528" android:textSize="14sp" /><EditText android:id="@+id/edtNguyenLieuDeXuat" android:layout_width="match_parent" android:layout_height="52dp"
+ android:layout_marginTop="8dp" android:background="@drawable/bg_bep_input" android:padding="14dp" android:gravity="center_vertical"
+ android:hint="Ví dụ: thịt bò, cà rốt, tỏi" android:textColor="#36291F" android:textColorHint="#A59891" android:textSize="14sp"
+ android:inputType="text" /><Button android:id="@+id/btnTimMonPhuHop" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp"
+ android:text="Tìm món phù hợp" android:textAllCaps="false" android:textSize="14sp" android:textStyle="bold"
+ android:textColor="#FFFFFF" android:background="@drawable/bg_bep_primary" android:backgroundTint="@null" /><Button android:id="@+id/btnHoiGeminiDeXuat" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp"
+ android:text="✦ Hỏi Gemini tư vấn thêm" android:textAllCaps="false" android:textSize="14sp" android:textStyle="bold"
+ android:textColor="#A33D26" android:background="@drawable/bg_bep_ghost" android:backgroundTint="@null" />
+    <TextView android:id="@+id/txtKetQuaGemini" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:padding="13dp" android:background="@drawable/bg_bep_card"
+        android:text="Gemini sẽ đưa ra lời khuyên dựa trên các nguyên liệu bạn có." android:textColor="#735C4B" android:textSize="13sp" />
+    <LinearLayout android:id="@+id/khungGoiYBienTau" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="15dp"
+        android:orientation="vertical" android:padding="14dp"
+        android:background="@drawable/bg_bep_card" android:visibility="gone">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="GỢI Ý TẬN DỤNG NGUYÊN LIỆU • KHÔNG PHẢI MÓN CÓ SẴN"
+            android:textColor="#B54F31" android:textStyle="bold" android:textSize="11sp" />
+        <TextView android:id="@+id/txtTenMonBienTau" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Bò hầm rau củ"
+            android:textColor="#39291E" android:textStyle="bold" android:textSize="17sp" />
+        <TextView android:id="@+id/txtMoTaMonBienTau" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="7dp"
+            android:textColor="#725E50" android:textSize="13sp" android:lineSpacingExtra="3dp" />
+        <Button android:id="@+id/btnCachNauBienTau" android:layout_width="match_parent"
+            android:layout_height="46dp" android:layout_marginTop="9dp"
+            android:text="Xem cách nấu gợi ý" android:textAllCaps="false"
+            android:textColor="#A33D26" android:background="@drawable/bg_bep_ghost"
+            android:backgroundTint="@null" />
+    </LinearLayout>
+    <TextView android:id="@+id/txtSoGoiY" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="21dp" android:text="Món gợi ý" android:textColor="#493323" android:textSize="17sp" android:textStyle="bold" />
+    <LinearLayout android:id="@+id/danhSachDeXuat" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" />
+</LinearLayout></ScrollView></LinearLayout>
