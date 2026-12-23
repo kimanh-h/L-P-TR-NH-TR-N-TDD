@@ -140,13 +140,37 @@ class TrangQuanTriActivity : CookBookActivity() {
 
         dungThongKe()
         val uid = auth.currentUser?.uid ?: return
-        fun theoDoi(path: String, id: Int, dem: (List<com.google.firebase.firestore.DocumentSnapshot>) -> Int) {
+        fun theoDoi(
+            path: String,
+            id: Int,
+            dem: (List<com.google.firebase.firestore.DocumentSnapshot>) -> Int
+        ) {
             thongKe += db.collection(path).addSnapshotListener { snap, error ->
-                if (isFinishing || isDestroyed || auth.currentUser?.uid != uid) return@addSnapshotListener
-                findViewById<TextView>(id).text = snap?.documents?.let(dem)?.toString() ?: "—"
+
+                if (isFinishing || isDestroyed || auth.currentUser?.uid != uid) {
+                    return@addSnapshotListener
+                }
+
+                val txtThongKe = findViewById<TextView>(id)
+
+                if (error != null) {
+                    txtThongKe.text = "—"
+                    status.text = "Không tải được thống kê ($path): ${error.localizedMessage ?: "Lỗi kết nối"}"
+                    return@addSnapshotListener
+                }
+
+                val documents = snap?.documents
+
+                if (documents == null) {
+                    txtThongKe.text = "—"
+                    status.text = "Không nhận được dữ liệu từ Firestore ($path)."
+                    return@addSnapshotListener
+                }
+
+                txtThongKe.text = dem(documents).toString()
+
                 if (path == "de_xuat_mon_an") {
-                    status.text = if (snap == null) "Không tải được yêu cầu: ${error?.localizedMessage}"
-                        else "${snap.size()} đề xuất món ăn đã ghi nhận"
+                    status.text = "${documents.size} đề xuất món ăn đã ghi nhận"
                 }
             }
         }
