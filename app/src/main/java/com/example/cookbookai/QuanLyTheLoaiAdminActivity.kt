@@ -75,7 +75,7 @@ class QuanLyTheLoaiAdminActivity : CookBookActivity() {
         val items = MAC_DINH.map { name -> (custom.entries.find { it.value.first == name }?.key ?: "base_${MAC_DINH.indexOf(name)}") to name }
         // Pair the fixed categories and any other Firestore categories, without duplicating names.
         val list = items.map { (id, name) -> Triple(id, name, custom[id]?.second ?: "Nhóm món truyền thống") } +
-            custom.filter { it.value.first !in MAC_DINH }.map { (id, v) -> Triple(id, v.first, v.second) }
+                custom.filter { it.value.first !in MAC_DINH }.map { (id, v) -> Triple(id, v.first, v.second) }
         list.forEach { (id, name, desc) ->
             val core = name in MAC_DINH
             val count = KhoMonAn.danhSachQuanTri.count { it.loai == name }
@@ -139,7 +139,7 @@ class QuanLyTheLoaiAdminActivity : CookBookActivity() {
                 val moTa = note.text.toString().trim()
                 if (ten.length !in 3..60 || moTa.length > 250) { toast("Tên 3–60 ký tự, mô tả ≤250 ký tự"); return@setPositiveButton }
                 if (ten != old && (KhoMonAn.danhSachQuanTri.any { it.loai == old } ||
-                    MAC_DINH.contains(ten) || custom.values.any { it.first == ten })) {
+                            MAC_DINH.contains(ten) || custom.values.any { it.first == ten })) {
                     toast("Tên trùng hoặc thể loại cũ đang có món. Không thể đổi tên."); return@setPositiveButton
                 }
                 val docId = id ?: if (old in MAC_DINH) "base_${MAC_DINH.indexOf(old)}" else db.collection("the_loai").document().id
@@ -151,7 +151,7 @@ class QuanLyTheLoaiAdminActivity : CookBookActivity() {
                         val current = tx.get(target)
                         check(current.getTimestamp("updatedAt") == version) { "Dữ liệu đã thay đổi." }
                         check(if (current.exists()) current.getString("ten") == old
-                            else old.isEmpty() || old in MAC_DINH) { "Thể loại đã thay đổi. Hãy tải lại." }
+                        else old.isEmpty() || old in MAC_DINH) { "Thể loại đã thay đổi. Hãy tải lại." }
                         tx.set(target, values)
                     }.addOnSuccessListener(this) { toast("Đã lưu thể loại") }
                         .addOnFailureListener(this) { toast("Không lưu được: ${it.localizedMessage}") }

@@ -146,7 +146,7 @@ class TrangQuanTriActivity : CookBookActivity() {
                 findViewById<TextView>(id).text = snap?.documents?.let(dem)?.toString() ?: "—"
                 if (path == "de_xuat_mon_an") {
                     status.text = if (snap == null) "Không tải được yêu cầu: ${error?.localizedMessage}"
-                        else "${snap.size()} đề xuất món ăn đã ghi nhận"
+                    else "${snap.size()} đề xuất món ăn đã ghi nhận"
                 }
             }
         }

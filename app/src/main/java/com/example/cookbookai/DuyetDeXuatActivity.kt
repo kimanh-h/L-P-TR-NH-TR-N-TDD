@@ -161,7 +161,7 @@ class DuyetDeXuatActivity : CookBookActivity() {
         val lyDo = doc.getString("lyDo").orEmpty()
         // Ưu tiên yêu cầu được nhiều người gửi. Điểm chỉ dùng sắp xếp; không quyết định phê duyệt.
         return soLan(ten).coerceAtMost(5) * 10 + (if (nguyenLieu.isNotBlank()) 2 else 0) +
-            (if (lyDo.isNotBlank()) 1 else 0)
+                (if (lyDo.isNotBlank()) 1 else 0)
     }
 
     private fun hienThi() {
@@ -169,10 +169,10 @@ class DuyetDeXuatActivity : CookBookActivity() {
         val choDuyet = ketQua.count { laChoDuyet(it) }
         val ds = ketQua.filter { doc ->
             (if (tab == 0) laChoDuyet(doc) else !laChoDuyet(doc)) &&
-                (tuKhoa.isBlank() || chuanHoa(ten(doc) + " " + doc.nhomDeXuat() +
-                    " " + doc.getString("nguyenLieu").orEmpty()).contains(tuKhoa)) &&
-                (locAI == 0 || (locAI == 1 && (if (tab == 0) diem(doc) >= 20 else false)) ||
-                    (locAI == 2 && soLan(ten(doc)) > 1))
+                    (tuKhoa.isBlank() || chuanHoa(ten(doc) + " " + doc.nhomDeXuat() +
+                            " " + doc.getString("nguyenLieu").orEmpty()).contains(tuKhoa)) &&
+                    (locAI == 0 || (locAI == 1 && (if (tab == 0) diem(doc) >= 20 else false)) ||
+                            (locAI == 2 && soLan(ten(doc)) > 1))
         }.sortedWith(compareByDescending<DocumentSnapshot> { if (tab == 0) diem(it) else 0 }
             .thenByDescending { it.getTimestamp("createdAt")?.seconds ?: 0L })
         thongKe.text = "$choDuyet yêu cầu chờ duyệt · ${ds.size} đang hiển thị"
@@ -207,8 +207,8 @@ class DuyetDeXuatActivity : CookBookActivity() {
             group.firstOrNull()?.let { "${ten(it)} (${group.size})" }
         }
         return "Phân tích trên thiết bị: ${cho.size} yêu cầu · ${nhom.size} nhóm món · " +
-            "${trung.size} nhóm tên trùng.\nĐược yêu cầu nhiều: ${top.joinToString(", ")}.\n" +
-            "Lưu ý: Đây là gợi ý sắp xếp, Admin quyết định duyệt cuối cùng."
+                "${trung.size} nhóm tên trùng.\nĐược yêu cầu nhiều: ${top.joinToString(", ")}.\n" +
+                "Lưu ý: Đây là gợi ý sắp xếp, Admin quyết định duyệt cuối cùng."
     }
 
     private fun goiGeminiPhanTich() {
@@ -305,7 +305,7 @@ class DuyetDeXuatActivity : CookBookActivity() {
         AlertDialog.Builder(this)
             .setTitle(if (approve) "Chấp nhận yêu cầu?" else "Từ chối yêu cầu?")
             .setMessage(if (approve) "Hoàn thiện công thức ở màn hình tiếp theo. Đề xuất chỉ được duyệt khi lưu món thành công."
-                else "Người gửi sẽ thấy trạng thái từ chối. Bạn vẫn có thể xem yêu cầu trong lịch sử.")
+            else "Người gửi sẽ thấy trạng thái từ chối. Bạn vẫn có thể xem yêu cầu trong lịch sử.")
             .setNegativeButton("Hủy", null)
             .setPositiveButton(if (approve) "Duyệt" else "Từ chối") { _, _ ->
                 if (approve) {
@@ -321,8 +321,8 @@ class DuyetDeXuatActivity : CookBookActivity() {
                     check(laChoDuyet(tx.get(ref))) { "Đề xuất đã được xử lý" }
                     tx.update(ref, mapOf("trangThai" to newStatus, "updatedAt" to FieldValue.serverTimestamp()))
                 }.addOnFailureListener { err ->
-                        Toast.makeText(this, "Không cập nhật được: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
-                    }
+                    Toast.makeText(this, "Không cập nhật được: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+                }
             }.show()
     }
     private fun themChu(s: String) {

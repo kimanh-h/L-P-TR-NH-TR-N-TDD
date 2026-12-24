@@ -21,11 +21,18 @@ internal object SparkAdmin {
         }
     }
 
-    fun xoaMon(db: FirebaseFirestore, uid: String, id: String, name: String, version: Timestamp): Task<Boolean> {
-        val root = db.collection("danh_gia_cong_thuc").document(id)
-        return root.collection("nguoi_dung").limit(1).get(Source.SERVER).onSuccessTask { ratings ->
-            if (!ratings.isEmpty) throw BiChan("Món còn đánh giá. Không xóa.")
-            thayDoi(db, uid, id, name, version, true, null, "")
+    fun xoaMon(db: FirebaseFirestore, uid: String, id: String, name: String, version: Timestamp,
+               confirmed: QuerySnapshot): Task<Boolean> {
+        val reviews = db.collection("danh_gia_cong_thuc").document(id).collection("nguoi_dung")
+        return reviews.get(Source.SERVER).onSuccessTask { current ->
+            // Compare both the paths and the content the dialog counted. Never accept
+            // a path from the UI as a deletion target. Use this recipe's fresh query.
+            fun records(s: QuerySnapshot) = s.documents.associate { it.reference.path to it.data }
+            if (confirmed.metadata.hasPendingWrites() || current.metadata.hasPendingWrites() ||
+                records(current) != records(confirmed)) {
+                throw BiChan("Đánh giá đã thay đổi. Hãy mở lại chi tiết để xác nhận.")
+            }
+            thayDoi(db, uid, id, name, version, true, null, "", current.documents)
         }
     }
 
@@ -47,7 +54,8 @@ internal object SparkAdmin {
     }
 
     private fun thayDoi(db: FirebaseFirestore, uid: String, id: String, name: String, version: Timestamp,
-                       dish: Boolean, newName: String?, note: String): Task<Boolean> {
+                        dish: Boolean, newName: String?, note: String,
+                        reviews: List<DocumentSnapshot> = emptyList()): Task<Boolean> {
         val item = db.collection(if (dish) "mon_an" else "the_loai").document(id)
         return db.runTransaction { tx ->
             val admin = tx.get(db.collection("admins").document(uid))
@@ -63,6 +71,9 @@ internal object SparkAdmin {
             }
             if (newName == null) {
                 val mark = db.collection(if (dish) "mon_da_xoa" else "loai_da_xoa").document(id)
+                // No new ratings while hidden. A restore and re-hide changes the
+                // version checked above. The comment is part of the rating document.
+                if (dish) reviews.forEach { tx.delete(it.reference) }
                 tx.set(mark, mapOf("uid" to uid, "version" to version, "deletedAt" to FieldValue.serverTimestamp()))
                 tx.delete(item)
             } else {

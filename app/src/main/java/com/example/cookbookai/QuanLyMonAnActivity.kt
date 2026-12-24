@@ -101,8 +101,8 @@ class QuanLyMonAnActivity : CookBookActivity() {
         val q = khongDau(edtTim.text.toString().trim())
         val ds = tatCa.filter { mon ->
             (loc == 0 || (loc == 1 && !MonAnCloud.daAn(mon.ma)) ||
-                (loc == 2 && MonAnCloud.daAn(mon.ma))) &&
-                (q.isBlank() || khongDau(mon.ten + " " + mon.loai).contains(q))
+                    (loc == 2 && MonAnCloud.daAn(mon.ma))) &&
+                    (q.isBlank() || khongDau(mon.ten + " " + mon.loai).contains(q))
         }
         listOf(R.id.btnLocTatCaMon, R.id.btnLocDangHienMon, R.id.btnLocDaAnMon)
             .forEachIndexed { index, id ->
@@ -128,8 +128,8 @@ class QuanLyMonAnActivity : CookBookActivity() {
             val meta = MonAnCloud.thongTin(mon)
             item.findViewById<TextView>(R.id.thongTinMonAdmin).text =
                 "${mon.loai} · ${meta.thoiGianPhut} phút · ${meta.doKho} · ${meta.khauPhan} người" +
-                (if (meta.noiBat) " · ★ Nổi bật" else "") +
-                (if (an) " · ĐÃ ẨN" else " · Công khai")
+                        (if (meta.noiBat) " · ★ Nổi bật" else "") +
+                        (if (an) " · ĐÃ ẨN" else " · Công khai")
             item.findViewById<TextView>(R.id.btnSuaMonAdmin).setOnClickListener {
                 startActivity(Intent(this, SuaMonAdminActivity::class.java)
                     .putExtra("ma_mon_admin", mon.ma))
@@ -140,7 +140,7 @@ class QuanLyMonAnActivity : CookBookActivity() {
                     AlertDialog.Builder(this@QuanLyMonAnActivity)
                         .setTitle(if (an) "Khôi phục món ăn?" else "Ẩn món khỏi ứng dụng?")
                         .setMessage(mon.ten + if (an) " sẽ xuất hiện lại bên Người dùng."
-                            else " sẽ không còn trong Trang chủ, Tìm kiếm, Thể loại.")
+                        else " sẽ không còn trong Trang chủ, Tìm kiếm, Thể loại.")
                         .setNegativeButton("Hủy", null)
                         .setPositiveButton(if (an) "Khôi phục" else "Ẩn món") { _, _ ->
                             MonAnCloud.anHoacKhoiPhuc(mon, !an) { ok, msg ->
