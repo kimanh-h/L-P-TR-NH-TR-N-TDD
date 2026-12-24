@@ -67,11 +67,11 @@ internal fun Activity.xemMonAdmin(ma: String) {
 }
 
 internal fun Activity.kiemTraXoa(mon: MonAn, db: FirebaseFirestore = FirebaseFirestore.getInstance(),
-        auth: FirebaseAuth = FirebaseAuth.getInstance()) {
+                                 auth: FirebaseAuth = FirebaseAuth.getInstance()) {
     val uid = auth.currentUser?.uid ?: return
     fun coLichSu() = mon.ma in DuLieuCaNhan.prefs(this).getStringSet("history", emptySet()).orEmpty() ||
-        DuLieuCaNhan.thoiGianXem(this, mon.ma) > 0 ||
-        DuLieuCaNhan.prefs(this).getBoolean("completed_${mon.ma}", false)
+            DuLieuCaNhan.thoiGianXem(this, mon.ma) > 0 ||
+            DuLieuCaNhan.prefs(this).getBoolean("completed_${mon.ma}", false)
     fun message(text: String) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
     val dish = db.collection("mon_an").document(mon.ma)
     val dishRead = dish.get(Source.SERVER)
@@ -90,17 +90,17 @@ internal fun Activity.kiemTraXoa(mon: MonAn, db: FirebaseFirestore = FirebaseFir
             }
             val saved = mon.ma in DuLieuCaNhan.yeuThich(this)
             val seen = coLichSu()
-            val details = "${snapshot.size()} đánh giá. Trên tài khoản và máy này, " +
-                "yêu thích ${if (saved) "có" else "không"}, lịch sử ${if (seen) "có" else "không"}. " +
-                "Không thể kiểm tra bộ nhớ riêng trên các máy khác."
+            val comments = snapshot.documents.count { !(it.get("nhanXet") as? String).isNullOrBlank() }
+            val details = "Trên tài khoản và máy này, " +
+                    "yêu thích ${if (saved) "có" else "không"}, lịch sử ${if (seen) "có" else "không"}. " +
+                    "Không thể kiểm tra bộ nhớ riêng trên các máy khác."
             val dlg = AlertDialog.Builder(this).setTitle("Xóa vĩnh viễn ${mon.ten}?")
                 .setNegativeButton("Hủy", null)
-            if (!snapshot.isEmpty) {
-                dlg.setMessage("$details\n\nĐang có dữ liệu liên quan. Món sẽ được giữ ở trạng thái ẩn.").show()
-                return@addOnSuccessListener
-            }
-            dlg.setMessage("$details\n\nMón sẽ bị xóa ngay và không thể khôi phục.")
-                .setPositiveButton("Xóa vĩnh viễn") { _, _ ->
+            val warning = if (snapshot.isEmpty) "Món sẽ bị xóa ngay và không thể khôi phục."
+            else "Xóa món cùng ${snapshot.size()} đánh giá, trong đó có $comments bình luận? " +
+                    "Không thể khôi phục món, điểm số hoặc bình luận sau khi xóa."
+            dlg.setMessage("$warning\n\n$details")
+                .setPositiveButton(if (snapshot.isEmpty) "Xóa vĩnh viễn" else "Xóa tất cả") { _, _ ->
                     if (auth.currentUser?.uid != uid || saved != (mon.ma in DuLieuCaNhan.yeuThich(this)) ||
                         seen != coLichSu()) {
                         message("Dữ liệu đã thay đổi. Hãy mở lại chi tiết.")
@@ -108,7 +108,9 @@ internal fun Activity.kiemTraXoa(mon: MonAn, db: FirebaseFirestore = FirebaseFir
                     }
                     SparkAdmin.xoaMon(db, uid, mon.ma, mon.ten, version)
                         .addOnSuccessListener(this) {
-                            AlertDialog.Builder(this).setMessage("Đã xóa vĩnh viễn công thức.")
+                            val result = if (snapshot.isEmpty) "Đã xóa vĩnh viễn công thức."
+                            else "Đã xóa món cùng ${snapshot.size()} đánh giá và $comments bình luận."
+                            AlertDialog.Builder(this).setMessage(result)
                                 .setPositiveButton("Đóng", null).show()
                         }.addOnFailureListener(this) { message(SparkAdmin.lyDo(it)) }
                 }.show()
