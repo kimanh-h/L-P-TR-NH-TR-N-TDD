@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF9F5"
+    android:orientation="vertical">
+
+    <!-- Thanh tiêu đề luôn hiện, đồng bộ màu kem với giao diện Figma -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+             android:id="@+id/btnDong"
+             android:layout_width="40dp" android:layout_height="40dp"
+             android:background="@drawable/bg_nauan_back"
+             android:src="@drawable/ic_bep_arrow_back"
+             android:padding="10dp" android:scaleType="fitCenter"
+             android:clickable="true" android:focusable="true"
+             android:contentDescription="Quay lại chi tiết món" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Đầu bếp thông minh"
+                android:textColor="#392A22"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="COOKBOOK AI • ĐANG NẤU"
+                android:textColor="#C55F3D"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/txtBuocTop"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_nauan_pill"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:paddingStart="9dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="7dp"
+            android:text="1/5"
+            android:textColor="#BF5D3C"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F0E4DC" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="17dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="17dp"
+            android:paddingBottom="20dp">
+
+            <ImageView
+                android:id="@+id/anhMonDangNau"
+                android:layout_width="match_parent"
+                android:layout_height="172dp"
+                android:background="@drawable/bg_nauan_image"
+                android:clipToOutline="true"
+                android:contentDescription="Ảnh món ăn đang nấu"
+                android:scaleType="centerCrop" />
+            <TextView
+                android:id="@+id/tenMonDangNau"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Tên món ăn"
+                android:textColor="#392A22"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Nấu theo từng bước • Hỏi AI bất cứ lúc nào"
+                android:textColor="#957F72"
+                android:textSize="12sp" />
+
+            <!-- Tiến độ thật: số bước đã hoàn thành, không đánh dấu bước hiện tại là xong -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:background="@drawable/bg_nauan_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tiến độ nấu ăn"
+                        android:textColor="#3D2E25"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/txtTienDoPhanTram"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0%"
+                        android:textColor="#C85E3B"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+                <ProgressBar
+                    android:id="@+id/thanhTienDo"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="11dp"
+                    android:indeterminate="false"
+                    android:max="5"
+                    android:progress="0"
+                    android:progressBackgroundTint="#F4E6DE"
+                    android:progressTint="#D5603E" />
+                <TextView
+                    android:id="@+id/txtSoBuocHoanThanh"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Đã hoàn thành 0/5 bước"
+                    android:textColor="#887367"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Bước đang nấu -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_nauan_card"
+                android:orientation="vertical"
+                android:padding="17dp">
+                <TextView
+                    android:id="@+id/chiSoBuoc"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_nauan_pill"
+                    android:paddingStart="10dp"
+                    android:paddingTop="7dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="7dp"
+                    android:text="BƯỚC 1 / 5"
+                    android:textColor="#C35C39"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tenBuoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Sơ chế nguyên liệu"
+                    android:textColor="#3E2C24"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/moTaBuoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="Hướng dẫn nấu ăn chi tiết cho bước này"
+                    android:textColor="#635248"
+                    android:textSize="15sp" />
+                <Button
+                    android:id="@+id/btnDoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_nauan_soft"
+                    android:backgroundTint="@null"
+                    android:text="🔊  Nghe đọc bước này"
+                    android:textAllCaps="false"
+                    android:textColor="#B54B2B"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Nguyên liệu đang cần -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_nauan_card"
+                android:orientation="vertical"
+                android:padding="17dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🥕  Nguyên liệu cho bước này"
+                    android:textColor="#3F3026"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <LinearLayout
+                    android:id="@+id/danhSachNguyenLieuBuoc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical" />
+                <TextView
+                    android:id="@+id/txtGhiChuNguyenLieu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Số lượng theo công thức gốc"
+                    android:textColor="#928175"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Hẹn giờ cho bước -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_nauan_card"
+                android:orientation="vertical"
+                android:padding="17dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="⏱  Đồng hồ nấu ăn"
+                        android:textColor="#3F3026"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                    <Button
+                        android:id="@+id/btnDoiGio"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:background="@drawable/bg_nauan_soft"
+                        android:backgroundTint="@null"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="Đổi giờ"
+                        android:textAllCaps="false"
+                        android:textColor="#C15838"
+                        android:textSize="12sp" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/dongHo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.045"
+                    android:text="05:00"
+                    android:textColor="#C35D3D"
+                    android:textSize="42sp"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/btnHenGio"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_nauan_soft"
+                    android:backgroundTint="@null"
+                    android:text="▶ Bắt đầu hẹn giờ"
+                    android:textAllCaps="false"
+                    android:textColor="#B34F30"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Thời gian chỉ tham khảo; luôn kiểm tra món đã chín an toàn."
+                    android:textColor="#978477"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Trợ lý AI tại bước hiện tại -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_nauan_ai"
+                android:orientation="vertical"
+                android:padding="17dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✦  Trợ lý Gemini đang đồng hành"
+                    android:textColor="#A94325"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Chưa hiểu cách làm? Thiếu nguyên liệu? Hỏi AI ngay trong bước này."
+                    android:textColor="#816152"
+                    android:textSize="13sp" />
+                <Button
+                    android:id="@+id/btnHoiAI"
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_nauan_primary"
+                    android:backgroundTint="@null"
+                    android:text="✦  Hỏi đầu bếp Gemini"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/btnNgheLenh"
+                    android:layout_width="match_parent"
+                    android:layout_height="49dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_nauan_outline"
+                    android:backgroundTint="@null"
+                    android:text="🎙  Nói lệnh hoặc đặt câu hỏi"
+                    android:textAllCaps="false"
+                    android:textColor="#7B422D"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/txtTrangThaiGiongNoi"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:text="Thử nói: “Tiếp theo”, “Đọc lại”, “Hẹn giờ 5 phút”, hoặc hỏi món đang nấu."
+                    android:textColor="#937262"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Hai nút hành động luôn nhìn thấy ngay cả khi cuộn dài -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:elevation="9dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
+        <Button
+            android:id="@+id/btnBuocTruoc"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="7dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nauan_outline"
+            android:backgroundTint="@null"
+            android:text="‹  Quay lại"
+            android:textAllCaps="false"
+            android:textColor="#6A4839"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+        <Button
+            android:id="@+id/btnBuocSau"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1.75"
+            android:background="@drawable/bg_nauan_primary"
+            android:backgroundTint="@null"
+            android:text="✓ Xong bước này →"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
