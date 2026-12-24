@@ -84,8 +84,7 @@ class TheLoaiActivity : CookBookActivity() {
     private fun hienThiDanhSach() {
         val ds = KhoMonAn.danhSach.filter { it.loai == tenLoai }
         val daYeuThich = docTap("favorite")
-        thongTinSoMon.text = if (ds.isEmpty()) "0 công thức"
-            else "${ds.size} công thức • Chọn món để xem hướng dẫn"
+        thongTinSoMon.text = "${ds.size} công thức • Chọn món để xem hướng dẫn"
         danhSachMon.removeAllViews()
 
         if (ds.isEmpty()) {
@@ -93,10 +92,7 @@ class TheLoaiActivity : CookBookActivity() {
                 text = "Chưa có món thuộc thể loại này."
                 textSize = 14f
                 setTextColor(Color.parseColor("#96877B"))
-                val density = resources.displayMetrics.density
-                val ngang = (12 * density + 0.5f).toInt()
-                val doc = (48 * density + 0.5f).toInt()
-                setPadding(ngang, doc, ngang, doc)
+                setPadding(12, 48, 12, 48)
             }
             danhSachMon.addView(rong)
             return
