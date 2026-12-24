@@ -44,6 +44,8 @@ class DangKyNguoiDungActivity : CookBookActivity() {
         btnDangNhap = findViewById(R.id.btnDaCoTaiKhoan)
         chkHien = findViewById(R.id.chkHienMatKhauDangKy)
         thongBao = findViewById(R.id.txtTrangThaiDangKy)
+        matKhau.isSaveEnabled = false
+        xacNhan.isSaveEnabled = false
         btnLai.setOnClickListener { if (!dangXuLy) finish() }
         btnDangNhap.setOnClickListener { if (!dangXuLy) finish() }
         chkHien.setOnCheckedChangeListener { _, hien ->
