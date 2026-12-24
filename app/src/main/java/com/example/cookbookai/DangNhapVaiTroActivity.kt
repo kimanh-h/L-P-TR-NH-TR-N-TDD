@@ -634,11 +634,10 @@ class DangNhapVaiTroActivity : CookBookActivity() {
             }
         }
 
+        hopThoai.show()
         hopThoai.window?.setSoftInputMode(
             WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
         )
-
-        hopThoai.show()
     }
 
     // Chuyển màn hình
