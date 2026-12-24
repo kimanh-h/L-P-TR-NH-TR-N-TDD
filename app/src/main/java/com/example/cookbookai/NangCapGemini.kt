@@ -124,13 +124,8 @@ object NangCapGemini {
     }
 
     /** Không đổi model khi lỗi quyền, App Check, quota hoặc yêu cầu sai. */
-    fun coTheThuLai(e: Throwable): Boolean {
-        val loi = generateSequence(e) { it.cause }.take(6)
-            .joinToString(" ") { it.message.orEmpty() }.lowercase()
-        if (listOf("app check", "appcheck", "403", "401", "404", "429", "quota", "resource exhausted", "resource_exhausted", "permission denied", "permission_denied", "unauthenticated", "invalid argument", "invalid_argument").any { it in loi }) return false
-        return e is kotlinx.coroutines.TimeoutCancellationException || listOf(
-            "timeout", "timed out", "deadline", "503", "502", "504", "high demand",
-            "overload", "unavailable", "connection reset", "sockettimeout", "temporarily"
-        ).any { it in loi }
+    fun coTheThuLai(e: Throwable): Boolean = when (LoiGemini.phanLoai(e)) {
+        LoiGemini.Loai.QUA_TAI, LoiGemini.Loai.HET_GIO, LoiGemini.Loai.MANG -> true
+        else -> false
     }
 }
