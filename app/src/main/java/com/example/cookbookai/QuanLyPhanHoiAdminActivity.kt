@@ -65,7 +65,7 @@ class QuanLyPhanHoiAdminActivity : CookBookActivity() {
         if (!verified) return
         val filtered = documents.filter {
             filter == 0 || (filter == 1 && (it.getString("trangThai") ?: "Moi") == "Moi") ||
-                (filter == 2 && (it.getString("trangThai") ?: "Moi") != "Moi")
+                    (filter == 2 && (it.getString("trangThai") ?: "Moi") != "Moi")
         }
         val names = listOf("Tất cả", "Chưa xử lý", "Đã xử lý")
         listOf(R.id.tabPhanHoiTatCa, R.id.tabPhanHoiCho, R.id.tabPhanHoiDaXuLy).forEachIndexed { index, id ->
