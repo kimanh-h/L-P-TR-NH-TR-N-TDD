@@ -163,16 +163,7 @@ class NauAnActivity : CookBookActivity() {
     /** Chỉ gợi ý nguyên liệu xuất hiện trong mô tả bước; không tự bịa định lượng mới. */
     private fun nguyenLieuTrongBuoc(): List<String> {
         val buoc = mon.cacBuoc[buocHienTai]
-        val vanBan = boDau("${buoc.tieuDe} ${buoc.huongDan}")
-        val tuBoQua = setOf("chu", "mot", "canh", "dung", "nho", "vua", "sach", "da", "lam",
-            "voi", "cai", "qua", "cho", "vao", "them", "khoang", "trong", "loai", "chut")
-        return mon.nguyenLieu.filter { nguyenLieu ->
-            val ten = nguyenLieu.substringBefore(':')
-                .replace(Regex("\\d+.*$"), "")
-            val tuKhoa = boDau(ten).split(Regex("[^a-z0-9]+"))
-                .filter { it.length >= 3 && it !in tuBoQua }
-            tuKhoa.any { tu -> Regex("(^|[^a-z])${Regex.escape(tu)}([^a-z]|$)").containsMatchIn(vanBan) }
-        }
+        return nguyenLieuTheoHuongDan(mon.nguyenLieu, "${buoc.tieuDe} ${buoc.huongDan}")
     }
 
     private fun hienThiNguyenLieuCuaBuoc() {
