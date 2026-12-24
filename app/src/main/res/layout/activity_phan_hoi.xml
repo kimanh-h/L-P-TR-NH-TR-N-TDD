@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF8F4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="13dp"
+        android:paddingEnd="16dp"
+        android:background="#FFFDFB">
+
+        <TextView
+            android:id="@+id/btnQuayLaiBep"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:background="@drawable/bg_ct_circle"
+            android:contentDescription="Quay lại"
+            android:text="‹"
+            android:textSize="30sp"
+            android:textColor="#513526" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Phản Hồi"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            android:textColor="#443023" />
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="40dp" />
+
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#EFE4DC" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="Góp ý cho CookBook AI"
+                android:textColor="#3D2A1F"
+                android:textStyle="bold"
+                android:textSize="21sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Chia sẻ trải nghiệm, góp ý tính năng hoặc báo lỗi để nhóm phát triển hoàn thiện ứng dụng."
+                android:textColor="#8C796E"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Đánh giá trải nghiệm"
+                android:textStyle="bold"
+                android:textColor="#4A3528"
+                android:textSize="14sp" />
+
+            <RatingBar
+                android:id="@+id/ratingPhanHoi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:numStars="5"
+                android:stepSize="1"
+                android:rating="5" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="Nội dung phản hồi"
+                android:textStyle="bold"
+                android:textColor="#4A3528"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/edtPhanHoi"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_bep_input"
+                android:padding="14dp"
+                android:gravity="top|start"
+                android:hint="Bạn muốn ứng dụng cải thiện điều gì?"
+                android:textColor="#36291F"
+                android:textColorHint="#A59891"
+                android:textSize="14sp"
+                android:inputType="textMultiLine|textCapSentences" />
+
+            <Button
+                android:id="@+id/btnLuuPhanHoi"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:text="Gửi phản hồi cho quản trị viên"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_bep_primary"
+                android:backgroundTint="@null" />
+
+            <Button
+                android:id="@+id/btnChiaSePhanHoi"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="14dp"
+                android:text="Chia sẻ phản hồi qua ứng dụng khác"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#A33D26"
+                android:background="@drawable/bg_bep_ghost"
+                android:backgroundTint="@null" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Phản hồi được lưu trên máy và gửi đến Admin khi bạn đã đăng nhập và có Internet. Bấm Chia sẻ nếu muốn gửi qua ứng dụng khác."
+                android:textColor="#8C796E"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Phản hồi đã lưu"
+                android:textColor="#4C3427"
+                android:textStyle="bold"
+                android:textSize="17sp" />
+
+            <LinearLayout
+                android:id="@+id/danhSachPhanHoi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

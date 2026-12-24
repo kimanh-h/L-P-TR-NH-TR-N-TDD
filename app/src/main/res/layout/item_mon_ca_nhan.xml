@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="11dp"
+    android:background="@drawable/bg_bep_card"
+    android:elevation="2dp"
+    android:padding="9dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+ <ImageView
+     android:id="@+id/anhCaNhan"
+     android:layout_width="94dp"
+     android:layout_height="98dp"
+     android:scaleType="centerCrop"
+     android:background="@drawable/bg_category_image"
+     android:clipToOutline="true"
+     android:contentDescription="Ảnh món ăn" />
+
+ <LinearLayout
+     android:layout_width="0dp"
+     android:layout_height="wrap_content"
+     android:layout_weight="1"
+     android:layout_marginStart="11dp"
+     android:orientation="vertical">
+
+  <TextView
+      android:id="@+id/nhanLoaiCaNhan"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:background="@drawable/bg_category_tag"
+      android:padding="5dp"
+      android:text="MÓN GỎI"
+      android:textColor="#229E76"
+      android:textSize="10sp"
+      android:textStyle="bold" />
+
+  <TextView
+      android:id="@+id/tenMonCaNhan"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="6dp"
+      android:textColor="#3F2A1F"
+      android:textStyle="bold"
+      android:textSize="13sp"
+      android:maxLines="2"
+      android:ellipsize="end" />
+
+  <TextView
+      android:id="@+id/thongTinCaNhan"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:textSize="11sp"
+      android:textColor="#927E71"
+      android:maxLines="2" />
+
+ </LinearLayout>
+
+ <TextView
+     android:id="@+id/btnTimCaNhan"
+     android:layout_width="40dp"
+     android:layout_height="40dp"
+     android:gravity="center"
+     android:layout_gravity="top"
+     android:background="@drawable/bg_category_heart"
+     android:text="♥"
+     android:textColor="#268BD7"
+     android:textSize="23sp"
+     android:contentDescription="Yêu thích" />
+
+</LinearLayout>

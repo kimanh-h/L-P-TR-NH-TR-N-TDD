@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#FFFAF6" android:fitsSystemWindows="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="68dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="18dp" android:background="#FFFFFF" android:elevation="2dp">
+        <ImageView android:id="@+id/btnBackV2" android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/ic_admin_v3_back" android:padding="12dp" android:background="@drawable/bg_admin_v3_circle" android:contentDescription="Quay lại"/>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1" android:paddingStart="10dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Phản hồi khách hàng" android:textSize="11sp" android:textColor="#9A796A" android:textStyle="bold"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lắng nghe cộng đồng" android:textSize="11sp" android:textColor="#9A796A" android:textStyle="normal"/>
+        </LinearLayout>
+        <Space android:layout_width="42dp" android:layout_height="1dp"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp" android:paddingBottom="28dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_admin_v3_soft">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mỗi góp ý đều có giá trị" android:textSize="16sp" android:textColor="#3E2923" android:textStyle="bold"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Theo dõi tình trạng và xử lý phản hồi được gửi từ ứng dụng khách hàng." android:textSize="12sp" android:textColor="#957B6E" android:textStyle="normal" android:layout_marginTop="5dp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/bg_admin_v3_card" android:padding="4dp" android:layout_marginTop="15dp" android:elevation="2dp">
+                <TextView android:layout_width="0dp" android:layout_height="43dp" android:id="@+id/tabPhanHoiTatCa" android:text="Tất cả" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="bold" android:layout_weight="1" android:gravity="center"/>
+                <TextView android:layout_width="0dp" android:layout_height="43dp" android:id="@+id/tabPhanHoiCho" android:text="Chưa xử lý" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="bold" android:layout_weight="1" android:gravity="center"/>
+                <TextView android:layout_width="0dp" android:layout_height="43dp" android:id="@+id/tabPhanHoiDaXuLy" android:text="Đã xử lý" android:textSize="11sp" android:textColor="#957B6E" android:textStyle="bold" android:layout_weight="1" android:gravity="center"/>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/txtPhanHoiStatusAdmin" android:text="Đang tải..." android:textSize="12sp" android:textColor="#957B6E" android:textStyle="normal" android:layout_marginTop="14dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Phản hồi từ cộng đồng" android:textColor="#402921" android:textStyle="bold" android:textSize="17sp" android:layout_marginTop="18dp" android:layout_marginBottom="11dp"/><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/dsPhanHoiAdmin" android:layout_marginTop="10dp"/>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/adminBottomNavigation" android:layout_width="match_parent" android:layout_height="70dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:background="@drawable/bg_admin_v3_bottom" android:elevation="8dp">
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminTongQuan" android:text="⌂&#10;Tổng quan" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminMon" android:text="♨&#10;Món ăn" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminLoai" android:text="▦&#10;Thể loại" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminYeuCau" android:text="☑&#10;Yêu cầu" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+    <TextView android:layout_width="0dp" android:layout_height="match_parent" android:id="@+id/navAdminKhac" android:text="☷&#10;Khác" android:textSize="10sp" android:textColor="#9B8174" android:textStyle="normal" android:layout_weight="1" android:gravity="center" android:paddingVertical="3dp"/>
+</LinearLayout>
+</LinearLayout>

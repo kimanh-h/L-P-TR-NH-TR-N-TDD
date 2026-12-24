@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+    <application android:name=".CookBookApplication" android:allowBackup="true" android:label="CookBook AI"
+        android:supportsRtl="true" android:theme="@style/Theme.CookBookAICustom">
+        <activity
+            android:name=".DangKyNguoiDungActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".QuanLyTheLoaiAdminActivity" android:exported="false" />
+        <activity android:name=".QuanLyPhanHoiAdminActivity" android:exported="false" />
+        <activity android:name=".TaiKhoanAdminActivity" android:exported="false" />
+        <activity android:name=".QuanLyMonAnActivity" android:exported="false" />
+        <activity android:name=".SuaMonAdminActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".YeuThichActivity" android:exported="false" />
+        <activity android:name=".LichSuActivity" android:exported="false" />
+        <activity android:name=".DeXuatActivity" android:exported="false" />
+        <activity android:name=".DeXuatMonMoiActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DuyetDeXuatActivity" android:exported="false" />
+        <activity android:name=".PhanHoiActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".LienHeActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".TaiKhoanActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DoiMatKhauActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".NauAnActivity" android:exported="false" />
+        <activity android:name=".TheLoaiActivity" android:exported="false" />
+        <activity android:name=".TimKiemActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ChiTietActivity" android:exported="false" />
+        <activity android:name=".DanhGiaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".TrangQuanTriActivity" android:exported="false" />
+        <activity android:name=".XemDanhGiaAdminActivity" android:exported="false" />
+        <activity android:name=".DangNhapVaiTroActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

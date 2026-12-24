@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFF9F5">
+
+    <!-- Thanh đầu trang -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="14dp">
+
+        <TextView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:gravity="center"
+            android:background="@drawable/bg_admin_v4_badge"
+            android:text="♨"
+            android:textSize="22sp"
+            android:textColor="#BF4D2B"/>
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="7dp"
+            android:text="CookBook AI"
+            android:textColor="#422B23"
+            android:textStyle="bold"
+            android:textSize="18sp"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp"
+            android:text="Admin"
+            android:textColor="#B34C2D"
+            android:textStyle="bold"
+            android:textSize="10sp"
+            android:background="@drawable/bg_admin_v4_badge"/>
+        <TextView
+            android:id="@+id/btnDangXuatQuanTri"
+            android:layout_width="58dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="4dp"
+            android:gravity="center"
+            android:text="Thoát"
+            android:contentDescription="Đăng xuất tài khoản Admin"
+            android:textColor="#B14C32"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackground"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="26dp">
+
+            <!-- Thẻ chào mừng kiểu mockup: ảnh món bên phải -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="156dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_admin_v4_hero"
+                android:paddingStart="17dp"
+                android:paddingEnd="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="✦  BẾP QUẢN TRỊ"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.07"
+                        android:textColor="#A95137"
+                        android:textSize="10sp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Xin chào,&#10;Quản trị viên!"
+                        android:textColor="#53332A"
+                        android:textStyle="bold"
+                        android:textSize="21sp"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="Quản lý món ngon và cộng đồng"
+                        android:textColor="#806052"
+                        android:textSize="11sp"
+                        android:maxLines="2"/>
+                </LinearLayout>
+                <ImageView
+                    android:layout_width="112dp"
+                    android:layout_height="112dp"
+                    android:layout_marginStart="8dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/admin_v4_hero_food"
+                    android:background="@drawable/bg_admin_v4_photo"
+                    android:clipToOutline="true"
+                    android:contentDescription="Món ăn trong CookBook AI"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtEmailQuanTri"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:layout_marginStart="4dp"
+                android:text="admin@cookbook.ai"
+                android:textSize="11sp"
+                android:textColor="#927669"
+                android:ellipsize="end"
+                android:singleLine="true"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Tổng quan hôm nay"
+                    android:textSize="17sp"
+                    android:textColor="#412B22"
+                    android:textStyle="bold"/>
+                <TextView
+                    android:id="@+id/btnTaiLaiAdmin"
+                    android:layout_width="70dp"
+                    android:layout_height="32dp"
+                    android:gravity="center"
+                    android:text="↻  Làm mới"
+                    android:textColor="#C65436"
+                    android:textStyle="bold"
+                    android:textSize="11sp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="@drawable/bg_admin_v4_badge"/>
+            </LinearLayout>
+            <TextView
+                android:id="@+id/txtThongBaoAdmin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:text="Đang xác minh số liệu..."
+                android:textSize="11sp"
+                android:textColor="#9B7C6B"/>
+
+            <LinearLayout
+                android:id="@+id/adminNoiDung"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- 4 thẻ là NÚT THẬT, không còn là số liệu vô hiệu -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:id="@+id/cardThongKeMon"
+                        android:layout_width="0dp"
+                        android:layout_height="106dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <TextView android:layout_width="match_parent" android:layout_height="23dp" android:text="♨" android:textColor="#C85636" android:textSize="18sp"/>
+                        <TextView android:id="@+id/txtSoMonQuanTri" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textStyle="bold" android:textColor="#492D23" android:textSize="24sp"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Món ăn   ›" android:textColor="#97786B" android:textSize="11sp"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/cardThongKeLoai"
+                        android:layout_width="0dp"
+                        android:layout_height="106dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <TextView android:layout_width="match_parent" android:layout_height="23dp" android:text="▦" android:textColor="#D78A41" android:textSize="18sp"/>
+                        <TextView android:id="@+id/txtSoLoaiAdmin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textStyle="bold" android:textColor="#492D23" android:textSize="24sp"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thể loại   ›" android:textColor="#97786B" android:textSize="11sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:id="@+id/cardThongKeCho"
+                        android:layout_width="0dp"
+                        android:layout_height="106dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <TextView android:layout_width="match_parent" android:layout_height="23dp" android:text="◷" android:textColor="#CF7E3A" android:textSize="18sp"/>
+                        <TextView android:id="@+id/txtSoChoDuyetAdmin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textStyle="bold" android:textColor="#492D23" android:textSize="24sp"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chờ duyệt   ›" android:textColor="#97786B" android:textSize="11sp"/>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/cardThongKePhanHoi"
+                        android:layout_width="0dp"
+                        android:layout_height="106dp"
+                        android:layout_weight="1"
+                        android:layout_margin="4dp"
+                        android:orientation="vertical"
+                        android:padding="13dp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?android:attr/selectableItemBackground">
+                        <TextView android:layout_width="match_parent" android:layout_height="23dp" android:text="✉" android:textColor="#3F9A77" android:textSize="18sp"/>
+                        <TextView android:id="@+id/txtSoPhanHoiAdmin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="—" android:textStyle="bold" android:textColor="#492D23" android:textSize="24sp"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Phản hồi mới   ›" android:textColor="#97786B" android:textSize="11sp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Trợ lý AI: mở trang duyệt đề xuất, kích hoạt tóm tắt Gemini -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:padding="16dp"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_admin_v4_ai">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="✦  TRỢ LÝ QUẢN TRỊ AI" android:textColor="#B34A31" android:textStyle="bold" android:letterSpacing="0.05" android:textSize="11sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="Lọc yêu cầu thông minh" android:textColor="#492E25" android:textStyle="bold" android:textSize="17sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Phát hiện tên món trùng, đề xuất thứ tự kiểm tra và nhờ Gemini tóm tắt." android:textColor="#8A6C5E" android:textSize="12sp"/>
+                    <TextView
+                        android:id="@+id/btnMoAILocYeuCauAdmin"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:text="✦  Phân tích yêu cầu bằng AI   ›"
+                        android:textStyle="bold"
+                        android:textSize="13sp"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_admin_v4_primary"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                </LinearLayout>
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:layout_marginBottom="10dp" android:text="Thao tác nhanh" android:textColor="#412B22" android:textStyle="bold" android:textSize="17sp"/>
+
+                <TextView
+                    android:id="@+id/btnThemMonNhanh"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:gravity="center"
+                    android:text="⊕  Thêm món ăn mới                        ›"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_admin_v4_primary"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/btnQuanLyMonAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="17dp"
+                    android:paddingEnd="16dp"
+                    android:gravity="center_vertical"
+                    android:text="♨   Quản lý món ăn                         ›"
+                    android:textColor="#634136"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_admin_v4_card"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/btnDuyetYeuCauAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="17dp"
+                    android:paddingEnd="16dp"
+                    android:gravity="center_vertical"
+                    android:text="☑   Duyệt đề xuất món ăn               ›"
+                    android:textColor="#634136"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_admin_v4_card"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/btnQuanLyPhanHoiAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="17dp"
+                    android:paddingEnd="16dp"
+                    android:gravity="center_vertical"
+                    android:text="✉   Xem phản hồi người dùng         ›"
+                    android:textColor="#634136"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_admin_v4_card"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/btnTheLoaiAdmin"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="9dp"
+                    android:paddingStart="17dp"
+                    android:paddingEnd="16dp"
+                    android:gravity="center_vertical"
+                    android:text="▦   Quản lý thể loại                         ›"
+                    android:textColor="#634136"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:background="@drawable/bg_admin_v4_card"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+                    <TextView
+                        android:id="@+id/btnXemDanhGiaAdmin"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="5dp"
+                        android:gravity="center"
+                        android:text="★  Đánh giá"
+                        android:textColor="#754F40"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                    <TextView
+                        android:id="@+id/btnXemAppNguoiDung"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="5dp"
+                        android:gravity="center"
+                        android:text="⌂  App người dùng"
+                        android:textColor="#754F40"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:background="@drawable/bg_admin_v4_card"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Giữ nguyên ID để AdminNav.kt của bạn điều hướng được -->
+    <LinearLayout
+        android:id="@+id/adminBottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:background="@drawable/bg_admin_v3_bottom">
+        <TextView android:id="@+id/navAdminTongQuan" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="⌂&#10;Tổng quan" android:gravity="center" android:textSize="10sp" android:textColor="#9B8174"/>
+        <TextView android:id="@+id/navAdminMon" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="♨&#10;Món ăn" android:gravity="center" android:textSize="10sp" android:textColor="#9B8174"/>
+        <TextView android:id="@+id/navAdminLoai" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="▦&#10;Thể loại" android:gravity="center" android:textSize="10sp" android:textColor="#9B8174"/>
+        <TextView android:id="@+id/navAdminYeuCau" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="☑&#10;Yêu cầu" android:gravity="center" android:textSize="10sp" android:textColor="#9B8174"/>
+        <TextView android:id="@+id/navAdminKhac" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="☷&#10;Khác" android:gravity="center" android:textSize="10sp" android:textColor="#9B8174"/>
+    </LinearLayout>
+</LinearLayout>
