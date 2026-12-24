@@ -99,14 +99,6 @@ class DeXuatActivity : CookBookActivity() {
     private fun timMon(): Boolean {
         val nguyenLieu = nhap.text.toString().trim()
         if (GoiYMonPhuHop.tachNguyenLieu(nguyenLieu).isEmpty()) {
-            ketQua = emptyList()
-            goiYBienTau = null
-            khungBienTau.visibility = View.GONE
-            daTim = false
-            nguyenLieuDaTim = ""
-            datLaiChat()
-            hienThiMon()
-            aiTraLoi.text = "Nhập nguyên liệu hợp lệ để nhận gợi ý mới."
             nhap.error = "Nhập nguyên liệu, ngăn cách bằng dấu phẩy"
             nhap.requestFocus()
             return false
