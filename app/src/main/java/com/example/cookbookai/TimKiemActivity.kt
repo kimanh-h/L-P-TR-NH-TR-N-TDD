@@ -227,9 +227,7 @@ class TimKiemActivity : CookBookActivity() {
             3 -> ketQuaGoc.sortedByDescending { soPhut(it) }
             else -> ketQuaGoc
         }
-        val dangLoc = cacTu.isNotEmpty() || loaiDangChon != "Tất cả" || locThoiGian != 0
-        soKetQua.text = if (dangLoc) "KẾT QUẢ TÌM KIẾM (${ketQua.size} MÓN)"
-            else "TẤT CẢ CÔNG THỨC (${ketQua.size} MÓN)"
+        soKetQua.text = "TẤT CẢ CÔNG THỨC (${ketQua.size} MÓN)"
         nutSapXep.text = when (sapXep) {
             1 -> "Tên A–Z  ⌄"
             2 -> "Nhanh nhất  ⌄"
