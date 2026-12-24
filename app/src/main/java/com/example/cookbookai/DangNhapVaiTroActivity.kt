@@ -125,7 +125,6 @@ class DangNhapVaiTroActivity : CookBookActivity() {
     // Chọn vai trò đăng nhập
     private fun chonVaiTro(admin: Boolean) {
 
-        if (dangXuLy) return
         chonAdmin = admin
 
         veKhung(khungNguoiDung, !admin)
@@ -171,8 +170,6 @@ class DangNhapVaiTroActivity : CookBookActivity() {
 
         dangXuLy = khoa
 
-        khungNguoiDung.isEnabled = !khoa
-        khungAdmin.isEnabled = !khoa
         nutDangNhap.isEnabled = !khoa
         nutDangKy.isEnabled = !khoa
         nutTiepTuc.isEnabled = !khoa
@@ -634,10 +631,11 @@ class DangNhapVaiTroActivity : CookBookActivity() {
             }
         }
 
-        hopThoai.show()
         hopThoai.window?.setSoftInputMode(
             WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
         )
+
+        hopThoai.show()
     }
 
     // Chuyển màn hình
