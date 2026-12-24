@@ -409,10 +409,11 @@
             android:layout_height="54dp"
             android:gravity="center"
             android:background="@drawable/bg_ct_primary_button"
-            android:text="Bắt đầu nấu thông minh  →"
+            android:backgroundTint="#287D52"
+            android:text="Vào bếp ngay"
+            android:textColor="#FFFFFF"
             android:textSize="15sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF"
             android:clickable="true"
             android:focusable="true"/>
     </LinearLayout>
