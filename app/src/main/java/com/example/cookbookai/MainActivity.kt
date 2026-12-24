@@ -253,12 +253,7 @@ class MainActivity : CookBookActivity() {
 
     private fun hienThiNoiBat(viTri: Int) {
         findViewById<View>(R.id.khungNoiBat).visibility = if (dsNoiBat.isEmpty()) View.GONE else View.VISIBLE
-        if (dsNoiBat.isEmpty()) {
-            viTriNoiBat = 0
-            nhomCham.removeAllViews()
-            boHenTrinhChieu.removeCallbacks(viecTuChuyen)
-            return
-        }
+        if (dsNoiBat.isEmpty()) return
         viTriNoiBat = ((viTri % dsNoiBat.size) + dsNoiBat.size) % dsNoiBat.size
         val mon = dsNoiBat[viTriNoiBat]
 
