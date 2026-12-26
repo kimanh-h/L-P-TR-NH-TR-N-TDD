@@ -205,11 +205,29 @@ class TimKiemActivity : CookBookActivity() {
         startActivity(Intent(this, ChiTietActivity::class.java).putExtra("ma_mon", ma))
     }
 
+
     private fun hienThiKetQua() {
+        // Lấy từ khóa người dùng nhập và bỏ dấu tiếng Việt
         val cacTu = boDau(oTimKiem.text.toString().trim())
-            .split(Regex("\\s+")).filter { it.isNotBlank() }
+            .split(Regex("\\s+"))
+            .filter { it.isNotBlank() }
+
+        // Tìm công thức theo tên món hoặc danh mục
         val ketQuaGoc = KhoMonAn.danhSach.filter { mon ->
-            val hopLoai = loaiDangChon == "Tất cả" || mon.loai == loaiDangChon
+
+            val tenMon = boDau(mon.ten)
+            val loaiMon = boDau(mon.loai)
+
+            // Mỗi từ khóa phải xuất hiện trong tên món HOẶC danh mục
+            val hopTuKhoa = cacTu.all { tuKhoa ->
+                tenMon.contains(tuKhoa) || loaiMon.contains(tuKhoa)
+            }
+
+            // Lọc theo danh mục được chọn
+            val hopLoai = loaiDangChon == "Tất cả" ||
+                    mon.loai == loaiDangChon
+
+            // Lọc theo thời gian nấu
             val phut = soPhut(mon)
             val hopThoiGian = when (locThoiGian) {
                 1 -> phut <= 30
@@ -217,61 +235,111 @@ class TimKiemActivity : CookBookActivity() {
                 3 -> phut > 60
                 else -> true
             }
-            val noiDung = boDau(mon.ten + " " + mon.loai + " " +
-                mon.nguyenLieu.joinToString(" "))
-            hopLoai && hopThoiGian && cacTu.all { it in noiDung }
+
+            hopTuKhoa && hopLoai && hopThoiGian
         }
+
+        // Sắp xếp kết quả
         val ketQua = when (sapXep) {
             1 -> ketQuaGoc.sortedBy { boDau(it.ten) }
             2 -> ketQuaGoc.sortedBy { soPhut(it) }
             3 -> ketQuaGoc.sortedByDescending { soPhut(it) }
             else -> ketQuaGoc
         }
+
         soKetQua.text = "TẤT CẢ CÔNG THỨC (${ketQua.size} MÓN)"
+
         nutSapXep.text = when (sapXep) {
             1 -> "Tên A–Z  ⌄"
             2 -> "Nhanh nhất  ⌄"
             3 -> "Lâu nhất  ⌄"
             else -> "Gợi ý  ⌄"
         }
+
         nutXoaLoc.visibility = if (
-            cacTu.isNotEmpty() || loaiDangChon != "Tất cả" || locThoiGian != 0 || sapXep != 0
+            cacTu.isNotEmpty() ||
+            loaiDangChon != "Tất cả" ||
+            locThoiGian != 0 ||
+            sapXep != 0
         ) View.VISIBLE else View.GONE
-        thongTinLoc.visibility = if (locThoiGian == 0) View.GONE else View.VISIBLE
+
+        thongTinLoc.visibility =
+            if (locThoiGian == 0) View.GONE else View.VISIBLE
+
         thongTinLoc.text = when (locThoiGian) {
             1 -> "Đang lọc: Tối đa 30 phút"
             2 -> "Đang lọc: 31–60 phút"
             3 -> "Đang lọc: Trên 60 phút"
             else -> ""
         }
+
         dsKetQua.removeAllViews()
-        thongBaoRong.visibility = if (ketQua.isEmpty()) View.VISIBLE else View.GONE
+
+        thongBaoRong.visibility =
+            if (ketQua.isEmpty()) View.VISIBLE else View.GONE
+
         if (ketQua.isEmpty()) {
-            thongBaoRong.text = "Không tìm thấy món phù hợp.\nHãy thử tên món, nguyên liệu hoặc xóa bộ lọc."
+            thongBaoRong.text =
+                "Không tìm thấy công thức phù hợp.\nHãy thử tên món hoặc danh mục khác."
             return
         }
+
         ketQua.forEach { mon ->
             val item = LayoutInflater.from(this)
                 .inflate(R.layout.item_tim_kiem, dsKetQua, false)
-            AnhMonOnline.hienThi(item.findViewById(R.id.anhMonTimKiem), mon)
-            item.findViewById<TextView>(R.id.tenMonTimKiem).text = mon.ten.uppercase(Locale.ROOT)
-            item.findViewById<TextView>(R.id.loaiMonTimKiem).text = mon.loai.uppercase(Locale.ROOT)
-            item.findViewById<TextView>(R.id.phutMonTimKiem).text = "${soPhut(mon)} phút"
+
+            AnhMonOnline.hienThi(
+                item.findViewById(R.id.anhMonTimKiem),
+                mon
+            )
+
+            item.findViewById<TextView>(R.id.tenMonTimKiem).text =
+                mon.ten.uppercase(Locale.ROOT)
+
+            item.findViewById<TextView>(R.id.loaiMonTimKiem).text =
+                mon.loai.uppercase(Locale.ROOT)
+
+            item.findViewById<TextView>(R.id.phutMonTimKiem).text =
+                "${soPhut(mon)} phút"
+
             item.findViewById<TextView>(R.id.doKhoMonTimKiem).text =
-                if (mon.cacBuoc.size >= 5 || soPhut(mon) >= 45) "Trung bình" else "Dễ làm"
+                if (mon.cacBuoc.size >= 5 || soPhut(mon) >= 45)
+                    "Trung bình"
+                else
+                    "Dễ làm"
+
             item.findViewById<TextView>(R.id.buocMonTimKiem).text =
                 "${mon.cacBuoc.size} bước"
+
             val nutTim = item.findViewById<TextView>(R.id.timMonTimKiem)
+
             fun hienTim(daLuu: Boolean) {
                 nutTim.text = if (daLuu) "♥" else "♡"
-                nutTim.setTextColor(Color.parseColor(if (daLuu) "#C34A34" else "#B9A9A1"))
-                nutTim.contentDescription = if (daLuu)
-                    "Bỏ yêu thích ${mon.ten}" else "Lưu ${mon.ten} vào yêu thích"
+
+                nutTim.setTextColor(
+                    Color.parseColor(
+                        if (daLuu) "#C34A34" else "#B9A9A1"
+                    )
+                )
+
+                nutTim.contentDescription =
+                    if (daLuu) "Bỏ yêu thích ${mon.ten}"
+                    else "Lưu ${mon.ten} vào yêu thích"
             }
+
             hienTim(mon.ma in docYeuThich())
-            nutTim.setOnClickListener { hienTim(thayDoiTim(mon.ma)) }
-            item.setOnClickListener { moChiTiet(mon.ma) }
+
+            nutTim.setOnClickListener {
+                hienTim(thayDoiTim(mon.ma))
+            }
+
+            item.setOnClickListener {
+                moChiTiet(mon.ma)
+            }
+
             dsKetQua.addView(item)
         }
     }
+
+
 }
