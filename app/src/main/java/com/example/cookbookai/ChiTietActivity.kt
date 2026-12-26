@@ -36,7 +36,6 @@ import android.widget.Toast
 
 /** Trang chi tiết của tất cả 36 món, dùng lại model MonAn đang có. */
 class ChiTietActivity : CookBookActivity() {
-    private val prefsYeuThich by lazy { DuLieuCaNhan.prefs(this) }
     private val prefsNguyenLieu by lazy { DuLieuCaNhan.prefs(this, "cookbook_nguyenlieu") }
     private lateinit var mon: MonAn
     private lateinit var nutTim: TextView
@@ -75,6 +74,12 @@ class ChiTietActivity : CookBookActivity() {
         nutTim = findViewById(R.id.btnYeuThichChiTiet)
         capNhatTim()
         nutTim.setOnClickListener { doiYeuThich() }
+        findViewById<CheckBox>(R.id.chkHoanThanhCongThuc).setOnClickListener { view ->
+            val daNau = (view as CheckBox).isChecked
+            DuLieuCaNhan.datHoanThanh(this, mon.ma, daNau)
+            capNhatHoanThanh()
+        }
+        capNhatHoanThanh()
 
         hienThiNguyenLieu()
         hienThiGoiYDaLuu()
@@ -98,6 +103,7 @@ class ChiTietActivity : CookBookActivity() {
         MonAnCloud.dangKy(khiThongTinCapNhat)
         khiThongTinCapNhat()
         if (::nutTim.isInitialized) capNhatTim()
+        capNhatHoanThanh()
     }
 
     override fun onStart() {
@@ -192,26 +198,25 @@ class ChiTietActivity : CookBookActivity() {
     }
 
     private fun capNhatTim() {
-        val ds = prefsYeuThich.getStringSet("favorite", emptySet()) ?: emptySet()
-        val daThich = mon.ma in ds
+        val daThich = mon.ma in DuLieuCaNhan.yeuThich(this)
         nutTim.text = if (daThich) "♥" else "♡"
+        nutTim.isSelected = daThich
         nutTim.contentDescription = if (daThich) "Bỏ yêu thích" else "Thêm vào yêu thích"
     }
 
     private fun doiYeuThich() {
-        val ds = (prefsYeuThich.getStringSet("favorite", emptySet()) ?: emptySet()).toMutableSet()
-        val daThich = if (mon.ma in ds) {
-            ds.remove(mon.ma)
-            false
-        } else {
-            ds.add(mon.ma)
-            true
-        }
-        prefsYeuThich.edit().putStringSet("favorite", ds).apply()
+        val daThich = DuLieuCaNhan.daoYeuThich(this, mon.ma)
         capNhatTim()
         Toast.makeText(this,
             if (daThich) "Đã thêm vào Yêu thích" else "Đã bỏ Yêu thích",
             Toast.LENGTH_SHORT).show()
+    }
+
+    private fun capNhatHoanThanh() {
+        findViewById<CheckBox>(R.id.chkHoanThanhCongThuc).apply {
+            isChecked = DuLieuCaNhan.daHoanThanh(this@ChiTietActivity, mon.ma)
+            text = if (isChecked) "Đã hoàn thành" else "Đánh dấu đã hoàn thành"
+        }
     }
 
     private fun hienThiNguyenLieu() {

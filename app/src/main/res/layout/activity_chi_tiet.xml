@@ -117,6 +117,16 @@
                 android:textColor="#826D60"
                 android:textSize="14sp"/>
 
+            <CheckBox
+                android:id="@+id/chkHoanThanhCongThuc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:saveEnabled="false"
+                android:text="Đánh dấu đã hoàn thành"
+                android:textColor="#34251D" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

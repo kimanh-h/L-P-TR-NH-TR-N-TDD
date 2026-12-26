@@ -80,7 +80,10 @@ abstract class DanhSachCaNhanActivity : CookBookActivity() {
                 val thoiDiem = DuLieuCaNhan.thoiGianXem(this, mon.ma)
                 "${DuLieuCaNhan.trangThai(this, mon.ma)}  ·  " +
                     (if (thoiDiem > 0L) dinhDang.format(Date(thoiDiem)) else "Dữ liệu cũ")
-            } else "  ·  $phut phút  ·  ${mon.cacBuoc.size} bước"
+            } else {
+                val hoanThanh = if (DuLieuCaNhan.daHoanThanh(this, mon.ma)) " · Đã hoàn thành" else ""
+                "  ·  $phut phút  ·  ${mon.cacBuoc.size} bước$hoanThanh"
+            }
             val thongTin = card.findViewById<TextView>(R.id.thongTinCaNhan)
             if (laLichSu) thongTin.text = ghiChu else thongTin.hienDiem(mon.ma, ghiChu)
             val tim = card.findViewById<TextView>(R.id.btnTimCaNhan)

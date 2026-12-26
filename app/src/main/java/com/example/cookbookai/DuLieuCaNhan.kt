@@ -32,13 +32,21 @@ object DuLieuCaNhan {
 
     fun batDauNau(c: Context, ma: String) {
         daXem(c, ma)
-        prefs(c).edit().putLong("cook_time_$ma", System.currentTimeMillis())
-            .putBoolean("completed_$ma", false).apply()
+        prefs(c).edit().putLong("cook_time_$ma", System.currentTimeMillis()).apply()
     }
 
     fun hoanThanhNau(c: Context, ma: String) {
+        daXem(c, ma)
         prefs(c).edit().putBoolean("completed_$ma", true)
             .putLong("cook_time_$ma", System.currentTimeMillis()).apply()
+    }
+
+    fun daHoanThanh(c: Context, ma: String): Boolean =
+        prefs(c).getBoolean("completed_$ma", false)
+
+    fun datHoanThanh(c: Context, ma: String, hoanThanh: Boolean) {
+        if (hoanThanh) hoanThanhNau(c, ma)
+        else prefs(c).edit().remove("completed_$ma").remove("cook_time_$ma").apply()
     }
 
     fun soDaXem(c: Context): Int =
@@ -57,7 +65,7 @@ object DuLieuCaNhan {
         maxOf(prefs(c).getLong("view_time_$ma", 0L), prefs(c).getLong("cook_time_$ma", 0L))
 
     fun trangThai(c: Context, ma: String): String = when {
-        prefs(c).getBoolean("completed_$ma", false) -> "Đã nấu"
+        daHoanThanh(c, ma) -> "Đã nấu"
         prefs(c).getLong("cook_time_$ma", 0L) > 0L -> "Đang nấu"
         else -> "Đã xem"
     }
