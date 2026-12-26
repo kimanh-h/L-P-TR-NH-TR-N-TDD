@@ -208,6 +208,16 @@ class SuaMonAdminActivity : CookBookActivity() {
     private fun luuCongThuc() {
         val tenMon = ten.text.toString().trim()
         val moTaMon = moTa.text.toString().trim()
+        if (tenMon.isBlank()){
+            ten.error = "Khong duoc de trong ten mon"
+            ten.requestFocus()
+            return
+        }
+        if(buoc.text .toString().isBlank()){
+            buoc.error="Khong duoc de trong huong dan"
+            buoc.requestFocus()
+            return
+        }
         val linkAnh = anhUrl.text.toString().trim()
         val phutNau = thoiGian.text.toString().trim().toIntOrNull()
         val soNguoi = khauPhan.text.toString().trim().toIntOrNull()
